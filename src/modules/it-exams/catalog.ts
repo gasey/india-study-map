@@ -27,17 +27,17 @@ export const COMPILED_IT_EXAMS: CompiledExam[] = [
     glyph: '🕵️',
     badge: 'MPSC · Cyber Forensic',
     summary:
-      'Complete Junior Scientific Officer (Cyber Forensic) workbench with 245 conceptual guide sections, 2,200 syllabus & past-paper MCQs across 50 answerable sections, 5-unit Paper IV bank (380 Qs), Maths focus, General Science guide, and a full day-by-day prep guide to 28 Jan 2027.',
-    highlights: ['53 units · 245 concept sections', '2,200 workbench MCQs', '380 Paper IV Bank Qs (Units I–V)', 'Day-by-day plan · 28 Jan 2027'],
-    questionCount: 2200,
+      'Complete Junior Scientific Officer (Cyber Forensic) workbench with 245 conceptual guide sections, 2,250 syllabus & past-paper MCQs across 50 answerable sections, 5-unit Paper IV bank (380 Qs), Maths focus, General Science guide, and a full day-by-day prep guide to 28 Jan 2027.',
+    highlights: ['53 units · 245 concept sections', '2,250 workbench MCQs', '380 Paper IV Bank Qs (Units I–V)', 'Day-by-day plan · 28 Jan 2027'],
+    questionCount: 2250,
     views: [
       {
         id: 'main',
         label: 'Full Prep Workbench',
         shortLabel: 'Full Prep',
         path: '/mpsc-jso-prep/index.html',
-        description: '53 units, 245 concept sections, 2,200 questions — Study, Concept Guide, Question Bank, Visual Lab & Custom Tests',
-        meta: '53 units · 2,200 Qs',
+        description: '53 units, 245 concept sections, 2,250 questions — Study, Concept Guide, Question Bank, Visual Lab & Custom Tests',
+        meta: '53 units · 2,250 Qs',
       },
       {
         id: 'prep-plan',
@@ -60,8 +60,8 @@ export const COMPILED_IT_EXAMS: CompiledExam[] = [
         label: 'Unified JSO Question Bank & MCQ Practice',
         shortLabel: 'Question Bank',
         path: '/mpsc-jso-prep/index.html?mode=qbank',
-        description: '2,200 searchable MCQs across all 4 papers with interactive attempt mode, reveal mode & filtered timed drills',
-        meta: '2,200 MCQs',
+        description: '2,250 searchable MCQs across all 4 papers with interactive attempt mode, reveal mode & filtered timed drills',
+        meta: '2,250 MCQs',
       },
       {
         id: 'p4-bank',

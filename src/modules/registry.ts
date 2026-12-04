@@ -238,7 +238,7 @@ export const modules: AppModule[] = [
     title: 'MPSC JSO — Cyber Forensic',
     category: 'Practice',
     subgroup: 'Exam guides',
-    tagline: '53 units, 245 concept sections, 2200 questions — Concept Guide, Question Bank, Visual Lab, Custom Test & Review',
+    tagline: '53 units, 245 concept sections, 2250 questions — Concept Guide, Question Bank, Visual Lab, Custom Test & Review',
     glyph: '🕵️',
     kind: 'static',
     path: '/mpsc-jso-prep/index.html',

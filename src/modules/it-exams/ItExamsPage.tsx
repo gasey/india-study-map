@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { JsoPrepPlan } from './JsoPrepPlan';
 import {
   COMPILED_IT_EXAMS,
   findCompiledExam,
@@ -63,6 +64,8 @@ export function ItExamsPage() {
   useEffect(() => {
     if (!activeExam || !activeView) return;
     const key = frameKey(activeExam.id, activeView.id);
+    // The day-by-day JSO plan is rendered inline, not in an iframe.
+    if (activeExam.id === 'jso' && activeView.id === 'prep-plan') return;
     setMountedFrames((prev) => {
       if (prev.some((item) => frameKey(item.exam.id, item.view.id) === key)) return prev;
       return [...prev, { exam: activeExam, view: activeView }];
@@ -326,6 +329,13 @@ export function ItExamsPage() {
                 })}
               </div>
             </div>
+          </div>
+        )}
+
+        {/* Inline JSO day-by-day prep guide */}
+        {activeExam?.id === 'jso' && activeView?.id === 'prep-plan' && (
+          <div className="h-full w-full">
+            <JsoPrepPlan />
           </div>
         )}
 

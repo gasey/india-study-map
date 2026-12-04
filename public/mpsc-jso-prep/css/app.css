@@ -983,6 +983,49 @@ tr:nth-child(even) td { background: color-mix(in srgb, var(--bg3) 35%, transpare
 .expl p { font-size: 15px; margin: 7px 0; }
 .expl .src { color: var(--fg3); font-size: 12px; margin: 6px 0 0; }
 
+/* ---------- System Manager-style JSO practice flow ---------- */
+.qb-practice-setup { padding: 20px 22px; }
+.qb-filter-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 1.1fr) minmax(190px, 1.4fr) repeat(2, minmax(150px, 1fr)) minmax(84px, .45fr);
+  align-items: end;
+  gap: 12px;
+}
+.qb-filter-row .fld { min-width: 0; margin: 0; color: var(--fg2); font-size: 12.5px; font-weight: 650; }
+.qb-filter-row select,
+.qb-filter-row input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  margin-top: 6px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--fg);
+  font: 14px var(--sans);
+}
+.qb-pool-actions { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.qb-pool-actions .primary { min-height: 42px; }
+.qb-session-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 20px 0 10px; }
+.qb-session-head h2 { margin: 0 0 2px; font-size: 20px; }
+.qb-session-card { max-width: 900px; margin: 0 auto 14px; }
+.qb-session-card .q-head { align-items: flex-start; }
+.qb-session-card #qb-session-star { flex: 0 0 auto; min-height: 38px; }
+.qb-session-options { display: grid; gap: 7px; }
+.qb-option { width: 100%; margin: 0; color: var(--fg); font: inherit; line-height: 1.5; text-align: left; }
+.qb-option:disabled { cursor: default; opacity: 1; }
+.qb-session-nav { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; margin-top: 18px; }
+.qb-session-nav > button { min-height: 42px; }
+.qb-pager { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; max-height: 118px; overflow: auto; padding: 3px; }
+.qb-page { width: 34px; height: 34px; flex: 0 0 auto; border: 1px solid var(--line); border-radius: 7px; background: var(--bg3); color: var(--fg2); cursor: pointer; font: 12px var(--mono); }
+.qb-page.is-current { background: var(--accent2); border-color: var(--accent2); color: #fff; }
+.qb-page.is-answered:not(.is-current) { border-color: var(--ok); color: var(--ok); }
+.qb-summary { max-width: 900px; margin-left: auto; margin-right: auto; }
+.qb-summary .primary { min-height: 42px; }
+button.primary:disabled { cursor: not-allowed; opacity: .52; }
+
 /* ---------- Visual Lab & Cheat Sheets ---------- */
 .lab-grid {
   display: grid;
@@ -1191,6 +1234,18 @@ button.ghost:hover { background: var(--bg4); color: var(--fg); border-color: var
   .content { padding: 20px 18px 56px; }
   .brand .sub { display: none; }
   .fld-row { flex-direction: column; gap: 0; }
+  .qb-filter-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  #qbank-content .q { padding: 16px; }
+  #qbank-content .q-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; }
+  #qbank-content .q-num { grid-column: 1; grid-row: 1; }
+  #qbank-content .q-text { grid-column: 2; grid-row: 1; min-width: 0; }
+  #qbank-content .q-actions { grid-column: 1 / -1; justify-content: flex-end; }
+  #qbank-content .qb-session-card .q-head { grid-template-columns: auto minmax(0, 1fr); }
+  #qbank-content #qb-session-star { grid-column: 2; justify-self: end; }
+  #qbank-content .qb-session-nav { grid-template-columns: 1fr 1fr; }
+  #qbank-content .qb-pager { grid-column: 1 / -1; grid-row: 1; }
 }
 @media (max-width: 560px) {
   .topbar { padding: 8px 10px; gap: 8px; }
@@ -1200,4 +1255,25 @@ button.ghost:hover { background: var(--bg4); color: var(--fg); border-color: var
   .content h1 { font-size: 22px; }
   .content p, .content ul, .content ol { font-size: 15.5px; }
   .analogy, .example, .clarity, .tip { font-size: 15px; padding: 12px 14px; }
+  #view-qbank .content { padding: 12px 12px 40px; }
+  #qbank-content .unit-hero { padding: 14px; }
+  #qbank-content .qb-practice-setup { padding: 14px; }
+  #qbank-content .qb-filter-row { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  #qbank-content .qb-filter-row .fld { margin: 0; }
+  #qbank-content .qb-pool-actions { align-items: stretch; flex-direction: column; }
+  #qbank-content .qb-pool-actions .primary { width: 100%; }
+  #qbank-content .qb-session-head { align-items: flex-start; flex-direction: column; }
+  #qbank-content .qb-session-actions,
+  #qbank-content #qb-exit-practice { width: 100%; min-height: 42px; }
+  #qbank-content .qb-session-card { padding: 13px; }
+  #qbank-content .qb-session-card .q-head { grid-template-columns: auto minmax(0, 1fr); }
+  #qbank-content #qb-session-star { grid-column: 1 / -1; justify-self: end; }
+  #qbank-content .qb-session-nav { gap: 7px; }
+  #qbank-content .qb-session-nav > button { min-width: 0; padding: 8px 9px; }
+  #qbank-content .qb-page { width: 36px; height: 36px; }
+  #qbank-content .q { padding: 13px; }
+  #qbank-content .q-text { font-size: 16px; }
+  #qbank-content .q-actions button { min-height: 38px; padding-inline: 10px; }
+  #qbank-content .opt { gap: 8px; padding: 10px 11px; font-size: 15px; }
+  #qbank-content .expl { padding: 12px; }
 }

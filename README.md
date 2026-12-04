@@ -14,7 +14,7 @@ React shell — only a `kind: 'static'` entry in `src/modules/registry.ts`.
 |---|---|---|
 | [System Manager](https://india-study-map.vercel.app/mpsc-system-manager/index.html) | MUDAL System Manager (400 marks) | 843 questions, 296 concepts |
 | [System Analyst](https://india-study-map.vercel.app/mpsc-system-analyst/index.html) | MPSC System Analyst (900 marks) | 857 questions, 727 concepts |
-| [JSO Cyber Forensic](https://india-study-map.vercel.app/mpsc-jso-prep/index.html) | MPSC JSO | 543 questions |
+| [JSO Cyber Forensic](https://india-study-map.vercel.app/mpsc-jso-prep/index.html) | MPSC JSO | 2,200 MCQs across 50 answerable sections; 625 new authored Paper IV drills (125 per unit); 245 concept notes across 53 units |
 
 Both MPSC exam apps open on a **Syllabus** view showing where the marks actually
 sit, because the distribution is uneven in ways that should drive revision —

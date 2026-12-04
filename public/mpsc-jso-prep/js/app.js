@@ -654,29 +654,41 @@
   }
 
   /* ---------------- Unified Question Bank & MCQ Practice View ---------------- */
-  var qbankState = { paper: 'Paper IV', unitId: '', status: 'all', q: '', limit: 50 };
+  // This follows the System Manager practice flow: filter a pool, choose a
+  // question count, then answer one question at a time with immediate feedback.
+  var qbankState = { paper: 'all', unitId: '', source: 'all', status: 'all', count: 20 };
+  var qbankSession = null;
+  var qbankSummary = null;
+
+  function hasKeyOnlyExplanation(q) {
+    var text = stripHtml(q && q.e).replace(/\s+/g, ' ').trim();
+    return /^Official MPSC answer key:/i.test(text) && /Source:/i.test(text);
+  }
+
+  function isAuthoredQuestion(q) {
+    return !!(q && (q.authored === true || /^Authored syllabus drill\./i.test(stripHtml(q.e).trim())));
+  }
 
   function getFilteredQBankPool() {
-    var term = (qbankState.q || '').trim().toLowerCase();
     var out = [];
     UNITS.forEach(function (u, uIdx) {
       var qs = u.questions || [];
-      if (!qs.length) return;
-      if (!matchesPaperGroup(u.paper, qbankState.paper)) return;
+      if (!qs.length || !matchesPaperGroup(u.paper, qbankState.paper)) return;
       if (qbankState.unitId && u.id !== qbankState.unitId) return;
 
       qs.forEach(function (q, qIdx) {
         var key = u.id + ':' + qIdx;
         var chosen = attempts[key];
         var isStarred = !!stars[key];
+        var authored = isAuthoredQuestion(q);
+        var keyOnlyExplanation = hasKeyOnlyExplanation(q);
+        if (qbankState.source === 'authored' && !authored) return;
+        if (qbankState.source === 'existing' && authored) return;
         if (qbankState.status === 'unanswered' && chosen !== undefined) return;
         if (qbankState.status === 'wrong' && (chosen === undefined || chosen === q.a)) return;
         if (qbankState.status === 'right' && chosen !== q.a) return;
         if (qbankState.status === 'starred' && !isStarred) return;
-        if (term) {
-          var hay = (q.q + ' ' + q.o.join(' ') + ' ' + stripHtml(q.e) + ' ' + u.title).toLowerCase();
-          if (hay.indexOf(term) === -1) return;
-        }
+        if (qbankState.status === 'needs-concept' && !keyOnlyExplanation) return;
         out.push({ u: u, uIdx: uIdx, q: q, qIdx: qIdx, key: key, chosen: chosen, isStarred: isStarred });
       });
     });
@@ -687,234 +699,257 @@
     var box = $('#qbank-content');
     if (!box) return;
     var totalQs = UNITS.reduce(function (n, u) { return n + (u.questions || []).length; }, 0);
+    var authoredCount = UNITS.reduce(function (n, u) {
+      return n + (u.questions || []).filter(isAuthoredQuestion).length;
+    }, 0);
+    var keyOnlyCount = UNITS.reduce(function (n, u) {
+      return n + (u.questions || []).filter(hasKeyOnlyExplanation).length;
+    }, 0);
     var totalDone = Object.keys(attempts).length;
-    var availUnits = UNITS.filter(function (u) {
-      return (u.questions || []).length > 0 && matchesPaperGroup(u.paper, qbankState.paper);
+    var papers = [
+      { id: 'all', label: 'All papers' },
+      { id: 'Paper IV', label: 'Paper IV — Cyber Forensic' },
+      { id: 'Paper III — General Forensic', label: 'Paper III — General Forensic' },
+      { id: 'Paper III — Science', label: 'Paper III — Science & Maths' },
+      { id: 'Paper II', label: 'Paper II — General Studies' },
+      { id: 'Paper I', label: 'Paper I — English' }
+    ];
+    var availableUnits = UNITS.filter(function (u) {
+      return (u.questions || []).length && matchesPaperGroup(u.paper, qbankState.paper);
     });
-    if (qbankState.unitId && !availUnits.some(function (u) { return u.id === qbankState.unitId; })) {
+    if (qbankState.unitId && !availableUnits.some(function (u) { return u.id === qbankState.unitId; })) {
       qbankState.unitId = '';
     }
 
     var h =
       '<div class="unit-hero">' +
-        '<div class="unit-hero-top">' +
-          '<div>' +
-            '<div class="crumb">Unified Question Bank &amp; Interactive MCQ Practice</div>' +
-            '<h1>🗄️ JSO Complete Question Bank (' + totalQs + ' MCQs)</h1>' +
-            '<p class="muted">Filter by Paper, Unit, Attempt Status, or Keyword. Click any option to practice interactively with instant explanations, or launch a timed drill from your filtered pool.</p>' +
-          '</div>' +
-          '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
-            '<button type="button" class="ghost sm" id="qb-toggle-reveal">' +
-              (revealAllMode ? '🎯 Switch to Interactive Practice Mode' : '👁️ Reveal All Answers (Study Mode)') +
-            '</button>' +
-            '<button type="button" class="primary sm" id="qb-launch-test">🚀 Timed Test from Filter</button>' +
-          '</div>' +
-        '</div>' +
-        '<div class="hero-badges" style="margin-top:10px">' +
-          '<span class="h-badge accent">Total Pool: ' + totalQs + ' MCQs</span>' +
+        '<div class="crumb">All Papers &middot; All Syllabus Sections &middot; Interactive Practice</div>' +
+        '<h1>📝 Final MCQ Practice (' + totalQs + ' questions)</h1>' +
+        '<p class="muted">Choose a paper, syllabus section, source, review filter, and set size. Practice one question at a time; answers and saved questions stay on this device.</p>' +
+        '<div class="hero-badges">' +
+          '<span class="h-badge accent">Total pool: ' + totalQs + ' MCQs</span>' +
+          '<span class="h-badge">Authored practice: ' + authoredCount + '</span>' +
           '<span class="h-badge ok">Attempted: ' + totalDone + '</span>' +
-          '<span class="h-badge">Saved / Weak: ' + getReviewItems().length + '</span>' +
-        '</div>' +
-        '<div class="mcq-bar-sub" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">' +
-          '<div class="q-filter-pills" id="qb-paper-pills">' +
-            '<button type="button" class="qf-pill' + (qbankState.paper === 'all' ? ' is-active' : '') + '" data-qbp="all">All Papers</button>' +
-            '<button type="button" class="qf-pill' + (qbankState.paper === 'Paper IV' ? ' is-active' : '') + '" data-qbp="Paper IV">🕵️ Paper IV Cyber</button>' +
-            '<button type="button" class="qf-pill' + (qbankState.paper === 'Paper III — General Forensic' ? ' is-active' : '') + '" data-qbp="Paper III — General Forensic">🔍 P3 Forensic</button>' +
-            '<button type="button" class="qf-pill' + (qbankState.paper === 'Paper III — Science' ? ' is-active' : '') + '" data-qbp="Paper III — Science">⚛️ P3 Science &amp; Maths</button>' +
-            '<button type="button" class="qf-pill' + (qbankState.paper === 'Paper II' ? ' is-active' : '') + '" data-qbp="Paper II">🌏 P2 GK &amp; Mizoram</button>' +
-            '<button type="button" class="qf-pill' + (qbankState.paper === 'Paper I' ? ' is-active' : '') + '" data-qbp="Paper I">🔤 P1 English</button>' +
-          '</div>' +
-        '</div>' +
-        '<div class="mcq-bar-sub" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">' +
-          '<select id="qb-unit-sel" class="mcq-search" style="max-width:290px">' +
-            '<option value="">All units in selection (' + availUnits.length + ')</option>' +
-            availUnits.map(function (u) {
-              return '<option value="' + esc(u.id) + '"' + (qbankState.unitId === u.id ? ' selected' : '') + '>' +
-                esc(u.title) + ' (' + (u.questions || []).length + ' Qs)</option>';
-            }).join('') +
-          '</select>' +
-          '<div class="q-filter-pills" id="qb-status-pills">' +
-            '<button type="button" class="qf-pill' + (qbankState.status === 'all' ? ' is-active' : '') + '" data-qbs="all">All</button>' +
-            '<button type="button" class="qf-pill' + (qbankState.status === 'unanswered' ? ' is-active' : '') + '" data-qbs="unanswered">Unanswered</button>' +
-            '<button type="button" class="qf-pill' + (qbankState.status === 'wrong' ? ' is-active' : '') + '" data-qbs="wrong">❌ Wrong</button>' +
-            '<button type="button" class="qf-pill' + (qbankState.status === 'right' ? ' is-active' : '') + '" data-qbs="right">✓ Correct</button>' +
-            '<button type="button" class="qf-pill' + (qbankState.status === 'starred' ? ' is-active' : '') + '" data-qbs="starred">★ Saved</button>' +
-          '</div>' +
-          '<input type="search" id="qb-search" class="mcq-search" style="flex:1;min-width:220px" placeholder="Search questions, options, explanations…" value="' + esc(qbankState.q) + '">' +
+          '<span class="h-badge">Concept notes needed: ' + keyOnlyCount + '</span>' +
+          '<span class="h-badge">Saved / weak: ' + getReviewItems().length + '</span>' +
         '</div>' +
       '</div>' +
-      '<div id="qbank-list-host"></div>';
+      '<div id="qb-filter-panel" class="card mb qb-practice-setup' + (qbankSession ? ' hidden' : '') + '">' +
+        '<div class="row qb-filter-row">' +
+          '<label class="fld">Paper<select id="qb-paper-sel">' + papers.map(function (p) {
+            return '<option value="' + esc(p.id) + '"' + (qbankState.paper === p.id ? ' selected' : '') + '>' + esc(p.label) + '</option>';
+          }).join('') + '</select></label>' +
+          '<label class="fld">Syllabus section<select id="qb-unit-sel"></select></label>' +
+          '<label class="fld">Source<select id="qb-source-sel">' +
+            '<option value="all"' + (qbankState.source === 'all' ? ' selected' : '') + '>All questions</option>' +
+            '<option value="existing"' + (qbankState.source === 'existing' ? ' selected' : '') + '>Existing bank</option>' +
+            '<option value="authored"' + (qbankState.source === 'authored' ? ' selected' : '') + '>Authored practice only</option>' +
+          '</select></label>' +
+          '<label class="fld">Filter<select id="qb-status-sel">' +
+            '<option value="all"' + (qbankState.status === 'all' ? ' selected' : '') + '>Everything</option>' +
+            '<option value="unanswered"' + (qbankState.status === 'unanswered' ? ' selected' : '') + '>Never attempted</option>' +
+            '<option value="wrong"' + (qbankState.status === 'wrong' ? ' selected' : '') + '>Previously wrong</option>' +
+            '<option value="right"' + (qbankState.status === 'right' ? ' selected' : '') + '>Previously correct</option>' +
+            '<option value="starred"' + (qbankState.status === 'starred' ? ' selected' : '') + '>Starred</option>' +
+            '<option value="needs-concept"' + (qbankState.status === 'needs-concept' ? ' selected' : '') + '>Needs concept explanation</option>' +
+          '</select></label>' +
+          '<label class="fld qb-count-field">Count<input type="number" id="qb-count" value="' + esc(qbankState.count) + '" min="1" max="500" inputmode="numeric"></label>' +
+        '</div>' +
+        '<hr class="sep">' +
+        '<div class="spread qb-pool-actions"><div id="qb-pool-info" class="muted" aria-live="polite"></div>' +
+          '<button type="button" class="primary" id="qb-start-practice">Start practice</button></div>' +
+      '</div>' +
+      (qbankSummary ? '<div id="qb-summary" class="card mb qb-summary"></div>' : '') +
+      '<div id="qbank-session-host"></div>';
 
     box.innerHTML = h;
-
-    $$('#qb-paper-pills [data-qbp]', box).forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        qbankState.paper = btn.dataset.qbp;
-        qbankState.unitId = '';
-        qbankState.limit = 50;
-        renderQBank();
-      });
-    });
-
-    $('#qb-unit-sel', box).addEventListener('change', function (e) {
-      qbankState.unitId = e.target.value;
-      qbankState.limit = 50;
-      drawQBankList();
-    });
-
-    $$('#qb-status-pills [data-qbs]', box).forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        $$('#qb-status-pills [data-qbs]', box).forEach(function (p) { p.classList.remove('is-active'); });
-        btn.classList.add('is-active');
-        qbankState.status = btn.dataset.qbs;
-        qbankState.limit = 50;
-        drawQBankList();
-      });
-    });
-
-    $('#qb-search', box).addEventListener('input', function (e) {
-      qbankState.q = e.target.value;
-      qbankState.limit = 50;
-      drawQBankList();
-    });
-
-    $('#qb-toggle-reveal', box).addEventListener('click', function () {
-      revealAllMode = !revealAllMode;
-      saveJson(STORAGE_REVEAL, revealAllMode);
-      $('#qb-toggle-reveal', box).textContent = revealAllMode
-        ? '🎯 Switch to Interactive Practice Mode'
-        : '👁️ Reveal All Answers (Study Mode)';
-      drawQBankList();
-    });
-
-    $('#qb-launch-test', box).addEventListener('click', function () {
-      var filtered = getFilteredQBankPool();
-      if (!filtered.length) {
-        alert('No questions match your current filter.');
-        return;
-      }
-      var count = Math.min(25, filtered.length);
-      var pool = filtered.map(function (it) {
-        return { q: it.q, unit: it.u.title, uId: it.u.id, qIdx: it.qIdx };
-      });
-      switchMode('test');
-      state = {
-        items: shuffle(pool).slice(0, count),
-        answers: {},
-        pos: 2,
-        neg: 0.5,
-        endsAt: Date.now() + 30 * 60000,
-        timer: null
-      };
-      $('#test-setup').classList.add('hidden');
-      $('#test-result').classList.add('hidden');
-      $('#test-run').classList.remove('hidden');
-      renderTest();
-      tick();
-      state.timer = setInterval(tick, 1000);
-    });
-
-    drawQBankList();
-  }
-
-  function drawQBankList() {
-    var host = $('#qbank-list-host');
-    if (!host) return;
-    var filtered = getFilteredQBankPool();
-    if (!filtered.length) {
-      host.innerHTML = '<div class="card"><p class="muted">No questions match the current filter.</p></div>';
+    if (qbankSession) {
+      drawQBankSession();
       return;
     }
 
-    var shown = filtered.slice(0, qbankState.limit);
-    var html =
-      '<div style="margin:0 0 10px;font-size:13px;color:var(--fg2)">Showing <b>' + shown.length + '</b> of <b>' + filtered.length + '</b> matching questions</div>' +
-      shown.map(function (item, idx) {
-        var q = item.q;
-        var key = item.key;
-        var chosen = item.chosen;
-        var isPeeked = !!peekedQuestions[key];
-        var showAnswer = revealAllMode || chosen !== undefined || isPeeked;
+    var paperSelect = $('#qb-paper-sel', box);
+    var unitSelect = $('#qb-unit-sel', box);
+    var sourceSelect = $('#qb-source-sel', box);
+    var statusSelect = $('#qb-status-sel', box);
+    var countInput = $('#qb-count', box);
 
-        var h =
-          '<div class="q" data-qbkey="' + esc(key) + '">' +
-            '<div class="q-head">' +
-              '<span class="q-num">#' + (idx + 1) + '</span>' +
-              '<div class="q-text">' + esc(q.q) +
-                '<div class="q-unit">' + esc(item.u.paper) + ' &middot; ' + esc(item.u.title) + ' (Q' + (item.qIdx + 1) + ')</div>' +
-              '</div>' +
-              '<div class="q-actions">' +
-                (!showAnswer ? '<button type="button" class="q-reveal-btn" data-qbpeek="' + esc(key) + '">👁️ Peek</button>' : '') +
-                '<button type="button" class="q-star' + (item.isStarred ? ' is-starred' : '') + '" data-qbstar="' + esc(key) + '">' + (item.isStarred ? '★ Saved' : '☆ Save') + '</button>' +
-              '</div>' +
-            '</div>';
-
-        q.o.forEach(function (opt, oi) {
-          var cls = 'opt';
-          if (showAnswer) {
-            if (oi === q.a) cls += ' correct';
-            else if (chosen === oi && chosen !== q.a) cls += ' chosen-wrong';
-          }
-          h +=
-            '<div class="' + cls + '" data-qbpick="' + oi + '" data-qbkey="' + esc(key) + '">' +
-              '<span class="lab">(' + LABELS[oi] + ')</span>' +
-              '<span>' + esc(opt) + '</span>' +
-            '</div>';
-        });
-
-        if (showAnswer) {
-          h += '<div class="expl"><h5>💡 Why &amp; Concept Breakdown</h5>' + q.e + '</div>';
-        }
-        h += '</div>';
-        return h;
-      }).join('');
-
-    if (filtered.length > shown.length) {
-      html +=
-        '<div style="text-align:center;margin:16px 0">' +
-          '<button type="button" class="primary sm" id="qb-load-more">Load Next ' + Math.min(50, filtered.length - shown.length) + ' Questions (' + (filtered.length - shown.length) + ' remaining)</button>' +
-        '</div>';
+    function fillUnits() {
+      var matches = UNITS.filter(function (u) {
+        return (u.questions || []).length && matchesPaperGroup(u.paper, qbankState.paper);
+      });
+      unitSelect.innerHTML = '<option value="">All sections in selection (' + matches.length + ')</option>' +
+        matches.map(function (u) {
+          return '<option value="' + esc(u.id) + '"' + (qbankState.unitId === u.id ? ' selected' : '') + '>' +
+            esc(u.title) + ' (' + (u.questions || []).length + ')</option>';
+        }).join('');
     }
+    function refreshPool() {
+      var pool = getFilteredQBankPool();
+      var count = Math.max(1, Math.min(500, parseInt(countInput.value, 10) || 20));
+      $('#qb-pool-info', box).textContent = pool.length + ' question' + (pool.length === 1 ? '' : 's') + ' match · up to ' + Math.min(count, pool.length) + ' in this practice set';
+      $('#qb-start-practice', box).disabled = !pool.length;
+    }
+    fillUnits();
+    refreshPool();
 
-    host.innerHTML = html;
+    paperSelect.addEventListener('change', function () {
+      qbankState.paper = paperSelect.value;
+      qbankState.unitId = '';
+      fillUnits();
+      refreshPool();
+    });
+    unitSelect.addEventListener('change', function () {
+      qbankState.unitId = unitSelect.value;
+      refreshPool();
+    });
+    sourceSelect.addEventListener('change', function () {
+      qbankState.source = sourceSelect.value;
+      refreshPool();
+    });
+    statusSelect.addEventListener('change', function () {
+      qbankState.status = statusSelect.value;
+      refreshPool();
+    });
+    countInput.addEventListener('input', refreshPool);
+    countInput.addEventListener('change', refreshPool);
 
-    $$('.opt[data-qbpick]', host).forEach(function (optEl) {
-      optEl.addEventListener('click', function () {
-        var key = optEl.dataset.qbkey;
-        var pick = +optEl.dataset.qbpick;
-        attempts[key] = pick;
+    $('#qb-start-practice', box).addEventListener('click', function () {
+      qbankState.count = Math.max(1, Math.min(500, parseInt(countInput.value, 10) || 20));
+      var pool = shuffle(getFilteredQBankPool());
+      pool.sort(function (a, b) {
+        function priority(item) {
+          var chosen = attempts[item.key];
+          if (chosen === undefined) return 0;
+          return chosen === item.q.a ? 2 : 1;
+        }
+        return priority(a) - priority(b);
+      });
+      if (!pool.length) return;
+      var items = pool.slice(0, qbankState.count);
+      qbankSession = { items: items, picks: new Array(items.length).fill(undefined), pos: 0 };
+      qbankSummary = null;
+      renderQBank();
+      box.scrollIntoView({ block: 'start' });
+    });
+
+    if (qbankSummary) drawQBankSummary($('#qb-summary', box));
+  }
+
+  function drawQBankSession() {
+    var host = $('#qbank-session-host');
+    if (!host || !qbankSession) return;
+    var session = qbankSession;
+    var item = session.items[session.pos];
+    var q = item.q;
+    var picked = session.picks[session.pos];
+    var answered = picked !== undefined;
+    var correct = answered && picked === q.a;
+    var progress = session.picks.filter(function (v) { return v !== undefined; }).length;
+    var h =
+      '<div class="qb-session-head">' +
+        '<div><h2>Practice</h2><p class="muted">Question ' + (session.pos + 1) + ' of ' + session.items.length + ' · ' + progress + ' answered</p></div>' +
+        '<div class="qb-session-actions"><button type="button" class="ghost sm" id="qb-exit-practice">← Back to filters</button></div>' +
+      '</div>' +
+      '<div class="q qb-session-card">' +
+        '<div class="q-head">' +
+          '<span class="q-num">Q' + (session.pos + 1) + '</span>' +
+          '<div class="q-text">' + esc(q.q) +
+            '<div class="q-unit">' + esc(item.u.paper) + ' · ' + esc(item.u.title) +
+              (isAuthoredQuestion(q) ? ' · Authored practice' : '') + '</div>' +
+          '</div>' +
+          '<button type="button" class="q-star' + (stars[item.key] ? ' is-starred' : '') + '" id="qb-session-star">' +
+            (stars[item.key] ? '★ Saved' : '☆ Save') + '</button>' +
+        '</div>' +
+        '<div class="qb-session-options">' + q.o.map(function (opt, oi) {
+          var cls = 'opt qb-option';
+          if (answered && oi === q.a) cls += ' correct';
+          else if (answered && oi === picked && picked !== q.a) cls += ' chosen-wrong';
+          return '<button type="button" class="' + cls + '" data-qb-answer="' + oi + '"' + (answered ? ' disabled' : '') + '>' +
+            '<span class="lab">(' + LABELS[oi] + ')</span><span>' + esc(opt) + '</span></button>';
+        }).join('') + '</div>';
+    if (answered) {
+      h += '<div class="expl"><h5>' + (correct ? '✓ Correct' : '✗ Incorrect — correct answer: ' + LABELS[q.a]) + '</h5>' +
+        '<h5>' + (hasKeyOnlyExplanation(q) ? '🔎 Official answer key &amp; source' : '💡 Explanation &amp; concept') + '</h5>' + q.e;
+      if (hasKeyOnlyExplanation(q)) {
+        h += '<p class="muted">This verified item has an answer-key citation, but its concept explanation has not been authored yet.</p>';
+      }
+      h += '</div>';
+    }
+    h += '<div class="qb-session-nav">' +
+      '<button type="button" class="ghost" id="qb-prev"' + (session.pos === 0 ? ' disabled' : '') + '>← Previous</button>' +
+      '<div class="qb-pager" id="qb-pager">' + session.items.map(function (_, i) {
+        var cls = i === session.pos ? ' is-current' : (session.picks[i] !== undefined ? ' is-answered' : '');
+        return '<button type="button" class="qb-page' + cls + '" data-qb-page="' + i + '" aria-label="Go to question ' + (i + 1) + '">' + (i + 1) + '</button>';
+      }).join('') + '</div>' +
+      '<button type="button" class="primary" id="qb-next">' + (session.pos === session.items.length - 1 ? 'Finish practice' : 'Next →') + '</button>' +
+      '</div></div>';
+    host.innerHTML = h;
+
+    $$('.qb-option[data-qb-answer]', host).forEach(function (button) {
+      button.addEventListener('click', function () {
+        var answer = +button.dataset.qbAnswer;
+        session.picks[session.pos] = answer;
+        attempts[item.key] = answer;
         saveJson(STORAGE_ATTEMPTS, attempts);
         buildTree();
         updateReviewBadge();
-        drawQBankList();
+        drawQBankSession();
       });
     });
-
-    $$('[data-qbstar]', host).forEach(function (starBtn) {
-      starBtn.addEventListener('click', function () {
-        var key = starBtn.dataset.qbstar;
-        if (stars[key]) delete stars[key];
-        else stars[key] = true;
-        saveJson(STORAGE_STARS, stars);
-        updateReviewBadge();
-        drawQBankList();
+    $('#qb-session-star', host).addEventListener('click', function () {
+      if (stars[item.key]) delete stars[item.key];
+      else stars[item.key] = true;
+      saveJson(STORAGE_STARS, stars);
+      updateReviewBadge();
+      drawQBankSession();
+    });
+    $('#qb-exit-practice', host).addEventListener('click', function () {
+      qbankSession = null;
+      qbankSummary = null;
+      renderQBank();
+    });
+    $('#qb-prev', host).addEventListener('click', function () {
+      if (session.pos > 0) { session.pos--; drawQBankSession(); }
+    });
+    $('#qb-next', host).addEventListener('click', function () {
+      if (session.pos === session.items.length - 1) {
+        qbankSummary = session.picks.reduce(function (sum, answer, i) {
+          if (answer === undefined) sum.skipped++;
+          else if (answer === session.items[i].q.a) sum.correct++;
+          else sum.wrong++;
+          return sum;
+        }, { correct: 0, wrong: 0, skipped: 0 });
+        qbankSession = null;
+        renderQBank();
+      } else {
+        session.pos++;
+        drawQBankSession();
+      }
+    });
+    $$('#qb-pager [data-qb-page]', host).forEach(function (button) {
+      button.addEventListener('click', function () {
+        session.pos = +button.dataset.qbPage;
+        drawQBankSession();
       });
     });
+  }
 
-    $$('[data-qbpeek]', host).forEach(function (peekBtn) {
-      peekBtn.addEventListener('click', function () {
-        peekedQuestions[peekBtn.dataset.qbpeek] = true;
-        drawQBankList();
-      });
+  function drawQBankSummary(node) {
+    if (!node || !qbankSummary) return;
+    var s = qbankSummary;
+    node.innerHTML = '<h2 style="margin-top:0">Practice complete</h2>' +
+      '<div class="score-grid qb-summary-grid">' +
+        '<div class="stat ok"><div class="v">' + s.correct + '</div><div class="k">Correct</div></div>' +
+        '<div class="stat bad"><div class="v">' + s.wrong + '</div><div class="k">Wrong</div></div>' +
+        '<div class="stat"><div class="v">' + s.skipped + '</div><div class="k">Skipped</div></div>' +
+      '</div>' +
+      '<p class="muted" style="margin:12px 0">Answers are saved on this device. Review saved and missed questions from the Saved &amp; Weak tab.</p>' +
+      '<button type="button" class="primary" id="qb-another-set">Practice another set</button>';
+    $('#qb-another-set', node).addEventListener('click', function () {
+      qbankSummary = null;
+      renderQBank();
     });
-
-    var moreBtn = $('#qb-load-more', host);
-    if (moreBtn) {
-      moreBtn.addEventListener('click', function () {
-        qbankState.limit += 50;
-        drawQBankList();
-      });
-    }
   }
 
   /* ---------------- Visual Lab & Cheat Sheets ---------------- */

@@ -1,3 +1,90 @@
+# 2026-12-02 — JSO final practice: 625 authored drills across Paper IV
+
+**What shipped:** Added 25 original MCQs to each Paper IV unit, bringing the
+bank to **2,200 questions** and the authored Paper IV practice set to **625**
+(125 per unit). Questions add applied coverage across computer architecture,
+OS and file systems, relational queries and SQLite, acquisition and storage
+forensics, image/audio/video analysis, and mobile-device evidence. Each has
+four choices and a concise concept explanation. The new data file is loaded
+after the previous authored batches, preserving existing question order and
+saved-answer indexing.
+
+**Why:** Continue filling section-wise JSO practice coverage with independently
+written items informed by syllabus topics and technical concepts.
+
+**What's still open:** These are authored practice questions, not official JSO
+questions. The in-app browser still reports Sanfoundry blocked for this session,
+even though the user's settings screenshot shows that origin allowed; direct
+page review therefore remains unavailable here. The live website has not been
+updated by this local change.
+
+**Verification:** JavaScript syntax and data-shape checks passed for the new
+batch; `git diff --check` passed.
+
+## 2026-12-02 — Reach 500 authored drills across Paper IV
+
+**What shipped:** Expanded the JSO bank from 1,725 to **2,075 MCQs** by adding
+350 original Paper IV drills. The authored set now totals **500 questions**,
+with 100 in each of the five units. Each new item has four answer choices and
+a concept explanation. Topic coverage was checked against the Paper IV
+syllabus, Sanfoundry's [OS](https://www.sanfoundry.com/operating-system-questions-answers-/)
+and [DBMS](https://www.sanfoundry.com/1000-database-management-system-questions-answers/)
+chapter indexes, and NIST's [digital investigation](https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8354.pdf)
+and [mobile device forensics](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-101r1.pdf)
+guidance; the questions and explanations are original wording. The
+final practice count now accepts up to 500 questions in one session.
+
+**Why:** The user asked to reach 500 new section-wise questions, use Sanfoundry
+as an internet reference, improve missing explanations, and keep the practice
+experience usable on tablets and phones.
+
+**What's still open:** These are authored learning questions, not official JSO
+exam questions. The 685 verified legacy items identified by **Needs concept**
+still need their own authored teaching explanations. User progress remains
+stored locally; the new questions append after existing data so prior answer
+indices stay stable.
+
+# 2026-12-02 — JSO practice flow follows System Manager; add 150 authored questions
+
+**What shipped:** The JSO final practice view now follows the System Manager
+flow: filter by paper, syllabus section, source, and review state; choose a set
+size; then answer one question at a time with immediate feedback, explanations,
+previous/next navigation, a question pager, saved questions, and a short result
+summary. Added 150 authored Paper IV syllabus-drill MCQs, 30 in each of Units
+I–V, with explanations and answer positions distributed across A–D. The total
+JSO bank is now 1,725 questions. Tuned the view for tablet and phone widths
+with stacked filters and touch-sized controls.
+
+**Why:** The user asked to copy System Manager's practice format and add 100
+more questions. The earlier 50-question batch and this 100-question batch now
+provide 30 new questions in every Paper IV unit.
+
+**What's still open:** These are authored learning questions, not official JSO
+exam questions. The 685 verified legacy items identified by **Needs concept**
+still need their own authored teaching explanations. User progress remains
+stored locally; new questions append after existing data so prior answer indices
+stay stable.
+
+## 2026-12-02 — JSO all-section MCQ practice
+
+**What shipped:** Moved the JSO question bank to the final module navigation
+slot and renamed it **Final MCQ Practice**. It now opens on all papers and
+provides section-level filtering across the complete 1,575-question bank (50
+answerable sections within 53 units). The
+question review distinguishes actual concept explanations from official-key
+citations and adds a **Needs concept** filter for the 685 source-key-only items.
+Updated the README count to reflect 50 answerable sections, 53 total units, and
+245 concept notes.
+
+**Why:** Candidates needed one obvious place to answer questions across the
+whole JSO syllabus. An answer-key citation is useful provenance, but it does
+not explain the underlying concept; the revised review makes that gap visible.
+
+**What's still open:** The 685 verified items identified by **Needs concept**
+still need authored teaching explanations. The bank already has a non-empty
+answer/source field for each item; this count tracks missing conceptual
+rationales, not missing answer keys.
+
 ## 22 November 2026 — Nihongo Learning Studio Full Upgrade, Free Live APIs & Future Roadmap (`india-study-map` + `website`)
 
 **What shipped:**

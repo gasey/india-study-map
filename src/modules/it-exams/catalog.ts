@@ -27,17 +27,25 @@ export const COMPILED_IT_EXAMS: CompiledExam[] = [
     glyph: '🕵️',
     badge: 'MPSC · Cyber Forensic',
     summary:
-      'Complete Junior Scientific Officer (Cyber Forensic) workbench with 245 conceptual guide sections, 1,575 syllabus & past-paper MCQs, 5-unit Paper IV bank (380 Qs), Maths focus, and General Science guide.',
-    highlights: ['53 units · 245 concept sections', '1,575 workbench MCQs', '380 Paper IV Bank Qs (Units I–V)'],
-    questionCount: 1575,
+      'Complete Junior Scientific Officer (Cyber Forensic) workbench with 245 conceptual guide sections, 2,200 syllabus & past-paper MCQs across 50 answerable sections, 5-unit Paper IV bank (380 Qs), Maths focus, General Science guide, and a full day-by-day prep guide to 28 Jan 2027.',
+    highlights: ['53 units · 245 concept sections', '2,200 workbench MCQs', '380 Paper IV Bank Qs (Units I–V)', 'Day-by-day plan · 28 Jan 2027'],
+    questionCount: 2200,
     views: [
       {
         id: 'main',
         label: 'Full Prep Workbench',
         shortLabel: 'Full Prep',
         path: '/mpsc-jso-prep/index.html',
-        description: '53 units, 245 concept sections, 1,575 questions — Study, Concept Guide, Question Bank, Visual Lab & Custom Tests',
-        meta: '53 units · 1,575 Qs',
+        description: '53 units, 245 concept sections, 2,200 questions — Study, Concept Guide, Question Bank, Visual Lab & Custom Tests',
+        meta: '53 units · 2,200 Qs',
+      },
+      {
+        id: 'prep-plan',
+        label: 'Full Day-by-Day Prep Guide',
+        shortLabel: 'Prep Guide',
+        path: '/it-exams?exam=jso&view=prep-plan',
+        description: 'Complete day-by-day study, practice, review, output, and exam-day checklist to 28 Jan 2027',
+        meta: '28 Jan 2027 · day-by-day',
       },
       {
         id: 'guide',
@@ -52,8 +60,8 @@ export const COMPILED_IT_EXAMS: CompiledExam[] = [
         label: 'Unified JSO Question Bank & MCQ Practice',
         shortLabel: 'Question Bank',
         path: '/mpsc-jso-prep/index.html?mode=qbank',
-        description: '1,575 searchable MCQs across all 4 papers with interactive attempt mode, reveal mode & filtered timed drills',
-        meta: '1,575 MCQs',
+        description: '2,200 searchable MCQs across all 4 papers with interactive attempt mode, reveal mode & filtered timed drills',
+        meta: '2,200 MCQs',
       },
       {
         id: 'p4-bank',

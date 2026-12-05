@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "source": {
+    "title": "National & International — 2026-12-05",
+    "links": [
+      "https://www.tribuneindia.com/news/haryana/haryana-cm-saini-invites-hesse-chief-to-haryana-investors-summit",
+      "https://risingkashmir.com/politics/bukhari-reviews-party-affairs-public-issues-in-chanapora-12867426",
+      "https://www.deccanchronicle.com/southern-states/tamil-nadu/passengers-stage-rail-roko-at-chengalpet-station-services-hit-2010966",
+      "https://timesofindia.indiatimes.com/city/chandigarh/bjp-to-release-a-four-part-chargesheet-against-aap/articleshow/136465169.cms",
+      "https://www.tribuneindia.com/news/himachal/two-ias-officers-get-additional-charge",
+      "https://timesofindia.indiatimes.com/city/chandigarh/punjabi-university-bars-students-from-confidential-exam-work-amid-concerns/articleshow/136465164.cms",
+      "https://growmudra.com/news/details/03cef8e7edda311c36b08c98bbb2f92f/iit-madras-sets-january-open-house:-a-strategic-window-for-tech-aspirants",
+      "https://growmudra.com/news/details/09dbda0ec297f8e1fb8fa397efd0f70a/3-478-pregnant-women-identified-for-shifting-to-hospitals-amid-cyclone-alert",
+      "https://growmudra.com/news/details/1a27f73decae937dc9b57be2d005992d/paharganj-collapse-exposes-delhis-underground-construction-economy",
+      "https://timesofindia.indiatimes.com/sports/nfl/news/rashee-rices-3450000-bankruptcy-nightmare-takes-a-darker-turn-as-2-lawsuits-come-knocking/articleshow/136465128.cms"
+    ],
+    "publishedAt": "2026-12-05T08:14:05.331Z"
+  },
+  "summary": "Haryana Chief Minister Nayab Singh Saini met Boris Rhein, the Minister-President of the State of Hesse, during an official visit to Germany. The Chief Minister invited Rhein to the 'Happening Haryana Global Investors Summit' scheduled for April next year, holding discussions to strengthen bilateral trade, investment, and industrial cooperation between the two states.\n\nIn disaster preparedness, authorities identified 3,478 pregnant women for preemptive relocation to hospitals in coastal and vulnerable areas following an active cyclone alert, ensuring uninterrupted emergency medical care. Meanwhile, urban safety and environmental enforcement came under scrutiny in Delhi after a building collapse in Paharganj injured eight workers, raising compliance concerns regarding construction bans enforced under the Graded Response Action Plan (GRAP).\n\nIn administrative and educational developments, 2010-batch IAS officers SK Mokta and Chander Prakash Verma received additional charges as Divisional Commissioners of Mandi and Kangra, respectively. Punjabi University banned students from engaging in confidential examination-related duties to safeguard institutional integrity, while IIT-Madras announced an Open House from January 2 to 4 to engage engineering and technology aspirants.",
+  "keyFacts": [
+    "Haryana Chief Minister Nayab Singh Saini invited Hesse Minister-President Boris Rhein to the 'Happening Haryana Global Investors Summit' scheduled for April.",
+    "A total of 3,478 pregnant women were identified for precautionary hospital relocation amid a cyclone warning.",
+    "2010-batch IAS officer SK Mokta was assigned additional charge as Divisional Commissioner of Mandi.",
+    "2010-batch IAS officer Chander Prakash Verma was assigned additional charge as Divisional Commissioner of Kangra.",
+    "IIT-Madras scheduled an academic and research Open House from January 2 to 4.",
+    "Commuters organized a 'rail roko' agitation at Chengalpet station over delays on the Arakkonam-Chengalpet-Chennai Beach route.",
+    "Punjabi University officially prohibited students from handling confidential examination materials."
+  ],
+  "topics": [
+    "Economy and Investment",
+    "Disaster Management",
+    "Governance and Administration",
+    "Education",
+    "Infrastructure and Transport"
+  ],
+  "mcqs": [
+    {
+      "id": "2026-12-05-1",
+      "question": "Haryana Chief Minister Nayab Singh Saini recently invited Boris Rhein to the 'Happening Haryana Global Investors Summit'. Boris Rhein is the Minister-President of which German state?",
+      "options": {
+        "a": "Bavaria",
+        "b": "Hesse",
+        "c": "Saxony",
+        "d": "North Rhine-Westphalia"
+      },
+      "correctAnswer": "b",
+      "explanation": "Chief Minister Nayab Singh Saini met Boris Rhein, the Minister-President of the State of Hesse, during an official visit to Germany.",
+      "difficulty": "easy",
+      "topic": "International Relations"
+    },
+    {
+      "id": "2026-12-05-2",
+      "question": "What is the primary objective of the 'Happening Haryana Global Investors Summit' scheduled for April next year?",
+      "options": {
+        "a": "Promoting rural artisan crafts",
+        "b": "Strengthening bilateral trade, investment, and industrial cooperation",
+        "c": "Launching agricultural export subsidies",
+        "d": "Discussing climate financing for urban transport"
+      },
+      "correctAnswer": "b",
+      "explanation": "The summit aims to strengthen bilateral trade, investment, and industrial cooperation between Haryana and international partners.",
+      "difficulty": "medium",
+      "topic": "Economy"
+    },
+    {
+      "id": "2026-12-05-3",
+      "question": "During a recent active cyclone alert, authorities in vulnerable coastal areas identified how many pregnant women for preemptive relocation to hospitals?",
+      "options": {
+        "a": "1,250",
+        "b": "2,460",
+        "c": "3,478",
+        "d": "4,120"
+      },
+      "correctAnswer": "c",
+      "explanation": "Disaster management authorities identified 3,478 pregnant women for preemptive hospital relocation to ensure uninterrupted emergency medical care.",
+      "difficulty": "hard",
+      "topic": "Disaster Management"
+    },
+    {
+      "id": "2026-12-05-4",
+      "question": "A recent building collapse in Delhi's Paharganj sparked concerns regarding non-compliance with construction bans enforced under which environmental framework?",
+      "options": {
+        "a": "CAMPA Guidelines",
+        "b": "Graded Response Action Plan (GRAP)",
+        "c": "National Clean Air Programme (NCAP)",
+        "d": "State Disaster Response Action Plan"
+      },
+      "correctAnswer": "b",
+      "explanation": "The collapse raised compliance concerns regarding construction bans enforced under the Graded Response Action Plan (GRAP) to combat air pollution.",
+      "difficulty": "medium",
+      "topic": "Environment & Governance"
+    },
+    {
+      "id": "2026-12-05-5",
+      "question": "What does the environmental mechanism acronym 'GRAP' stand for?",
+      "options": {
+        "a": "Generalised Risk Assessment Protocol",
+        "b": "Graded Response Action Plan",
+        "c": "Government Resource Allocation Programme",
+        "d": "Green Rehabilitation Action Project"
+      },
+      "correctAnswer": "b",
+      "explanation": "GRAP stands for Graded Response Action Plan, an emergency measure implemented to prevent the worsening of air quality in Delhi-NCR.",
+      "difficulty": "easy",
+      "topic": "Environment & Governance"
+    },
+    {
+      "id": "2026-12-05-6",
+      "question": "Which 2010-batch IAS officer was recently assigned additional charge as the Divisional Commissioner of Mandi?",
+      "options": {
+        "a": "Chander Prakash Verma",
+        "b": "SK Mokta",
+        "c": "Rajesh Sharma",
+        "d": "Amit Narang"
+      },
+      "correctAnswer": "b",
+      "explanation": "2010-batch IAS officer SK Mokta was given additional charge as the Divisional Commissioner of Mandi.",
+      "difficulty": "medium",
+      "topic": "Administrative Appointments"
+    },
+    {
+      "id": "2026-12-05-7",
+      "question": "2010-batch IAS officer Chander Prakash Verma received additional charge as the Divisional Commissioner of which division?",
+      "options": {
+        "a": "Kangra",
+        "b": "Shimla",
+        "c": "Mandi",
+        "d": "Kullu"
+      },
+      "correctAnswer": "a",
+      "explanation": "Chander Prakash Verma was assigned the additional charge of Divisional Commissioner of Kangra.",
+      "difficulty": "medium",
+      "topic": "Administrative Appointments"
+    },
+    {
+      "id": "2026-12-05-8",
+      "question": "Which state's administrative divisions include Kangra and Mandi, where senior IAS officers were recently posted as Divisional Commissioners?",
+      "options": {
+        "a": "Uttarakhand",
+        "b": "Himachal Pradesh",
+        "c": "Punjab",
+        "d": "Haryana"
+      },
+      "correctAnswer": "b",
+      "explanation": "Mandi and Kangra are prominent administrative divisions located in the state of Himachal Pradesh.",
+      "difficulty": "easy",
+      "topic": "Administrative Appointments"
+    },
+    {
+      "id": "2026-12-05-9",
+      "question": "Which higher education institution officially banned students from engaging in confidential examination-related duties to safeguard institutional integrity?",
+      "options": {
+        "a": "Panjab University, Chandigarh",
+        "b": "Punjabi University, Patiala",
+        "c": "Guru Nanak Dev University, Amritsar",
+        "d": "Delhi University"
+      },
+      "correctAnswer": "b",
+      "explanation": "Punjabi University issued orders prohibiting students from handling confidential examination-related materials and duties.",
+      "difficulty": "medium",
+      "topic": "Education"
+    },
+    {
+      "id": "2026-12-05-10",
+      "question": "Which premier institute announced an Open House from January 2 to 4 to engage engineering and technology aspirants?",
+      "options": {
+        "a": "IIT-Bombay",
+        "b": "IIT-Delhi",
+        "c": "IIT-Madras",
+        "d": "IIT-Kharagpur"
+      },
+      "correctAnswer": "c",
+      "explanation": "IIT-Madras scheduled an academic and research Open House from January 2 to 4 for prospective students and researchers.",
+      "difficulty": "easy",
+      "topic": "Education"
+    },
+    {
+      "id": "2026-12-05-11",
+      "question": "Commuters staged a 'rail roko' agitation due to chronic train delays at which station along the Chennai suburban network?",
+      "options": {
+        "a": "Tambaram",
+        "b": "Chengalpet",
+        "c": "Arakkonam",
+        "d": "Avadi"
+      },
+      "correctAnswer": "b",
+      "explanation": "Passengers organized a 'rail roko' agitation at Chengalpet station protesting against frequent train delays on the Arakkonam-Chengalpet-Chennai Beach route.",
+      "difficulty": "medium",
+      "topic": "Infrastructure & Transport"
+    },
+    {
+      "id": "2026-12-05-12",
+      "question": "The 'rail roko' agitation at Chengalpet railway station was triggered by operational disruptions on which rail corridor?",
+      "options": {
+        "a": "Chennai Central-Tiruvallur route",
+        "b": "Arakkonam-Chengalpet-Chennai Beach route",
+        "c": "Chennai Beach-Velachery MRTS route",
+        "d": "Tambaram-Villupuram route"
+      },
+      "correctAnswer": "b",
+      "explanation": "Commuters protested over repeated delays and disruptions along the Arakkonam-Chengalpet-Chennai Beach route.",
+      "difficulty": "hard",
+      "topic": "Infrastructure & Transport"
+    },
+    {
+      "id": "2026-12-05-13",
+      "question": "In which month is the 'Happening Haryana Global Investors Summit' scheduled to be hosted?",
+      "options": {
+        "a": "January",
+        "b": "April",
+        "c": "July",
+        "d": "November"
+      },
+      "correctAnswer": "b",
+      "explanation": "The 'Happening Haryana Global Investors Summit' is scheduled to take place in April next year.",
+      "difficulty": "easy",
+      "topic": "Economy"
+    },
+    {
+      "id": "2026-12-05-14",
+      "question": "Consider the following statements regarding recent administrative charges given to 2010-batch IAS officers:\n1. SK Mokta was assigned additional charge as Divisional Commissioner of Kangra.\n2. Chander Prakash Verma was assigned additional charge as Divisional Commissioner of Mandi.\nWhich of the statements given above is/are correct?",
+      "options": {
+        "a": "1 only",
+        "b": "2 only",
+        "c": "Both 1 and 2",
+        "d": "Neither 1 nor 2"
+      },
+      "correctAnswer": "d",
+      "explanation": "SK Mokta was assigned to Mandi and Chander Prakash Verma was assigned to Kangra, making both statements inverted and incorrect.",
+      "difficulty": "hard",
+      "topic": "Administrative Appointments"
+    },
+    {
+      "id": "2026-12-05-15",
+      "question": "Why do disaster management protocols mandate the identification and preemptive relocation of high-risk individuals like pregnant women ahead of a cyclone landfall?",
+      "options": {
+        "a": "To reduce the head count in temporary cyclone shelters",
+        "b": "To ensure uninterrupted access to critical tertiary healthcare and emergency obstetric facilities",
+        "c": "To compile accurate voter demographics prior to relief distribution",
+        "d": "To fulfill legal requirements under the Factories Act"
+      },
+      "correctAnswer": "b",
+      "explanation": "Preemptive relocation ensures vulnerable groups receive continuous emergency obstetric and medical care during severe weather events.",
+      "difficulty": "medium",
+      "topic": "Disaster Management"
+    }
+  ]
+}

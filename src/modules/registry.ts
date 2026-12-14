@@ -46,13 +46,12 @@ export interface AppModule {
 }
 
 export const modules: AppModule[] = [
-  // ---- Pinned first: Sanfoundry MCQ bank ----
+  // ---- Study (pinned first): Sanfoundry MCQ bank ----
   {
     id: 'sanfoundry-jso',
     title: 'Sanfoundry MCQs — JSO',
-    category: 'Practice',
-    subgroup: 'Exam guides',
-    tagline: '12,652 Sanfoundry MCQs by syllabus section & topic page — unattempted/wrong filters, bookmarks, coverage checklist',
+    category: 'Study',
+    tagline: '56,949 Sanfoundry MCQs by syllabus section & topic page — unattempted/wrong filters, bookmarks, coverage checklist',
     glyph: '🧠',
     kind: 'static',
     path: '/sanfoundry-jso-mcq-test.html',

@@ -1,0 +1,2138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DBMS Normal Forms & Normalization — Exam Master Guide</title>
+  <style>
+    :root {
+      --bg: #f7f8fb;
+      --paper: #ffffff;
+      --ink: #1f2937;
+      --muted: #5b6472;
+      --line: #dbe2ea;
+      --brand: #1f5f8b;
+      --brand-soft: #eaf3f9;
+      --accent: #2f855a;
+      --accent-soft: #ecf8f1;
+      --warn: #b45309;
+      --warn-soft: #fff8eb;
+      --danger: #b42318;
+      --danger-soft: #fdf2f1;
+      --code: #f3f5f8;
+      --shadow: 0 1px 2px rgba(0,0,0,0.04), 0 6px 16px rgba(0,0,0,0.03);
+      --radius: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      --sans: "Segoe UI", "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+    a { color: var(--brand); }
+    .layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 24px;
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 24px;
+      align-items: start;
+    }
+    .sidebar {
+      position: sticky;
+      top: 16px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px 18px;
+      max-height: calc(100vh - 32px);
+      overflow: auto;
+    }
+    .sidebar h2 {
+      margin: 0 0 10px;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .sidebar nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .sidebar nav li { margin: 6px 0; }
+    .sidebar nav a {
+      display: block;
+      padding: 6px 8px;
+      border-radius: 6px;
+      text-decoration: none;
+      color: #334155;
+      font-size: 14px;
+    }
+    .sidebar nav a:hover { background: #f3f6f9; color: var(--brand); }
+    .sidebar .sub { padding-left: 14px; font-size: 13px; }
+    .sidebar .sub a { color: #526071; }
+    main { min-width: 0; }
+    .hero {
+      background: linear-gradient(135deg, #1f5f8b 0%, #2a7a9e 60%, #3a8f8a 100%);
+      color: #fff;
+      padding: 36px 36px 30px;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    .hero .eyebrow {
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.9;
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 34px;
+      line-height: 1.2;
+      font-weight: 700;
+    }
+    .hero p {
+      margin: 0;
+      max-width: 900px;
+      font-size: 17px;
+      opacity: 0.95;
+    }
+    .hero .meta {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .pill {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+    }
+    section.card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px 30px;
+      margin-bottom: 22px;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 26px;
+      line-height: 1.25;
+      color: #17324a;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e7edf3;
+    }
+    h3 {
+      margin: 26px 0 10px;
+      font-size: 20px;
+      color: #1f4460;
+    }
+    h4 {
+      margin: 18px 0 8px;
+      font-size: 16px;
+      color: #2a3f52;
+    }
+    p { margin: 10px 0; }
+    ul, ol { margin: 10px 0 14px; padding-left: 24px; }
+    li { margin: 6px 0; }
+    .lead { color: #3f4d5d; font-size: 17px; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 16px 0;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin: 16px 0;
+    }
+    .box {
+      padding: 16px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fbfcfd;
+    }
+    .box h4, .box h3 { margin-top: 0; }
+    .box.blue { background: var(--brand-soft); border-color: #cfe2ef; }
+    .box.green { background: var(--accent-soft); border-color: #cfe6d8; }
+    .box.yellow { background: var(--warn-soft); border-color: #f2dfbf; }
+    .box.red { background: var(--danger-soft); border-color: #f0d4d2; }
+    .box.gray { background: #f7f8fa; border-color: #dde3ea; }
+    .label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+    .label.blue { background: #dbeaf5; color: #1f5f8b; }
+    .label.green { background: #d9eee3; color: #236b49; }
+    .label.yellow { background: #f5e6c8; color: #8a4b08; }
+    .label.red { background: #f3ddda; color: #a11f16; }
+    .callout {
+      padding: 14px 18px;
+      border-left: 5px solid var(--brand);
+      background: #f4f8fb;
+      border-radius: 0 8px 8px 0;
+      margin: 16px 0;
+    }
+    .callout.exam { border-left-color: #7c5c1a; background: #fffaf0; }
+    .callout.tip { border-left-color: var(--accent); background: #f3faf6; }
+    .callout.warn { border-left-color: #d97706; background: #fff9ed; }
+    .callout.danger { border-left-color: var(--danger); background: #fdf5f4; }
+    .callout strong { color: #1e3a52; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 18px;
+      font-size: 15px;
+    }
+    th, td {
+      border: 1px solid #d7e0ea;
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #edf3f8;
+      color: #1f3f58;
+      font-weight: 700;
+    }
+    tr:nth-child(even) td { background: #fafbfd; }
+    .table-wrap { overflow-x: auto; margin: 10px 0; }
+    code, .mono {
+      font-family: var(--mono);
+      font-size: 0.94em;
+    }
+    code {
+      background: #eef2f6;
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #24445d;
+    }
+    pre {
+      background: #f5f7fa;
+      border: 1px solid #dfe6ee;
+      border-radius: 8px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 12px 0;
+    }
+    .fd {
+      font-family: var(--mono);
+      background: #f0f5f9;
+      border: 1px solid #d6e3ee;
+      padding: 8px 12px;
+      border-radius: 6px;
+      display: inline-block;
+      margin: 4px 6px 4px 0;
+      color: #1f4f73;
+      font-size: 14px;
+    }
+    .fd-list { margin: 10px 0; }
+    .schema {
+      font-family: var(--mono);
+      background: #f6f8fa;
+      border: 1px solid #dde5ee;
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin: 10px 0;
+      overflow-x: auto;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .key { text-decoration: underline; text-decoration-color: #1f5f8b; text-underline-offset: 3px; font-weight: 600; }
+    .pk { color: #1f5f8b; font-weight: 700; }
+    .bad { color: #b42318; font-weight: 600; }
+    .good { color: #1f7a4d; font-weight: 600; }
+    .muted { color: var(--muted); }
+    .steps {
+      counter-reset: step;
+      list-style: none;
+      padding-left: 0;
+      margin: 14px 0;
+    }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 10px 12px 10px 52px;
+      margin: 10px 0;
+      background: #f8fafc;
+      border: 1px solid #e3e9ef;
+      border-radius: 8px;
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 10px;
+      width: 26px;
+      height: 26px;
+      background: var(--brand);
+      color: #fff;
+      border-radius: 50%;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    .example {
+      border: 1px solid #d7e5ef;
+      border-radius: 10px;
+      margin: 18px 0;
+      overflow: hidden;
+    }
+    .example-header {
+      background: #eaf3f9;
+      padding: 10px 16px;
+      font-weight: 700;
+      color: #1f4f73;
+      border-bottom: 1px solid #d7e5ef;
+      font-size: 15px;
+    }
+    .example-body { padding: 16px 18px; background: #fcfdfe; }
+    .qa {
+      margin: 14px 0;
+      border: 1px solid #e1e7ee;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .qa-q {
+      padding: 12px 16px;
+      background: #f7f9fb;
+      font-weight: 600;
+      color: #24384a;
+      border-bottom: 1px solid #e1e7ee;
+    }
+    .qa-a { padding: 14px 16px; background: #fff; }
+    details {
+      border: 1px solid #dbe4ec;
+      border-radius: 8px;
+      margin: 10px 0;
+      background: #fff;
+    }
+    summary {
+      padding: 12px 16px;
+      cursor: pointer;
+      font-weight: 600;
+      color: #1f4f73;
+      background: #f7fafc;
+      border-radius: 8px;
+      user-select: none;
+    }
+    details[open] summary { border-bottom: 1px solid #dbe4ec; border-radius: 8px 8px 0 0; }
+    details .details-body { padding: 14px 16px; }
+    .checklist { list-style: none; padding-left: 0; }
+    .checklist li { padding-left: 28px; position: relative; margin: 8px 0; }
+    .checklist li::before {
+      content: "☐";
+      position: absolute;
+      left: 2px;
+      color: #5a7a94;
+      font-size: 16px;
+    }
+    .small { font-size: 14px; }
+    .divider { height: 1px; background: #e5ebf1; margin: 20px 0; }
+    .kpi-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .kpi {
+      padding: 8px 14px;
+      background: #f3f7fa;
+      border: 1px solid #dbe5ee;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .kpi strong { color: #1f5f8b; }
+    footer {
+      text-align: center;
+      color: #6b7785;
+      font-size: 13px;
+      padding: 10px 0 30px;
+    }
+    .top-link {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 13px;
+      color: #5a6a7a;
+      text-decoration: none;
+    }
+    .top-link:hover { color: var(--brand); }
+    @media (max-width: 1100px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; max-height: none; }
+    }
+    @media (max-width: 800px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .hero { padding: 26px 22px; }
+      .hero h1 { font-size: 28px; }
+      section.card { padding: 22px 18px; }
+      table { font-size: 14px; }
+      th, td { padding: 8px 9px; }
+    }
+    @media print {
+      body { background: #fff; font-size: 11pt; }
+      .layout { display: block; padding: 0; max-width: none; }
+      .sidebar { display: none; }
+      .hero { box-shadow: none; border: 1px solid #999; }
+      section.card { box-shadow: none; break-inside: avoid-page; padding: 18px 0; border: none; border-bottom: 1px solid #ccc; border-radius: 0; }
+      a { color: #000; text-decoration: none; }
+      details { break-inside: avoid; }
+      details[open] summary { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout" id="top">
+    <aside class="sidebar">
+      <h2>On this page</h2>
+      <nav>
+        <ul>
+          <li><a href="#intro">1. Why Normalization</a></li>
+          <li><a href="#foundations">2. Foundations</a></li>
+          <li class="sub"><a href="#keys">Keys</a></li>
+          <li class="sub"><a href="#fd">Functional Dependencies</a></li>
+          <li class="sub"><a href="#closure">Attribute Closure</a></li>
+          <li><a href="#anomalies">3. Anomalies</a></li>
+          <li><a href="#1nf">4. First Normal Form (1NF)</a></li>
+          <li><a href="#2nf">5. Second Normal Form (2NF)</a></li>
+          <li><a href="#3nf">6. Third Normal Form (3NF)</a></li>
+          <li><a href="#bcnf">7. BCNF</a></li>
+          <li><a href="#compare">8. Comparison Table</a></li>
+          <li><a href="#workflow">9. Exam Workflow</a></li>
+          <li><a href="#decomposition">10. Decomposition Properties</a></li>
+          <li><a href="#higher">11. 4NF & 5NF (Quick)</a></li>
+          <li><a href="#worked">12. Worked Exam Problems</a></li>
+          <li><a href="#patterns">13. Common Exam Patterns</a></li>
+          <li><a href="#cheatsheet">14. Quick Cheat Sheet</a></li>
+          <li><a href="#realworld">15. Real-World Examples</a></li>
+          <li><a href="#practice">16. Practice Questions</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main>
+      <header class="hero">
+        <div class="eyebrow">DBMS Exam Master Guide</div>
+        <h1>Normal Forms &amp; Normalization</h1>
+        <p>A complete, exam-oriented guide to understanding database normalization from the ground up. Learn the rules, spot dependencies, decompose tables correctly, and answer common exam questions with confidence.</p>
+        <div class="meta">
+          <span class="pill">Definitions + Rules</span>
+          <span class="pill">Step-by-step methods</span>
+          <span class="pill">Worked examples</span>
+          <span class="pill">Practice with answers</span>
+        </div>
+      </header>
+
+      <!-- 1. INTRO -->
+      <section class="card" id="intro">
+        <h2>1. Why Normalization Matters</h2>
+        <p class="lead"><strong>Normalization</strong> is the process of organizing a relational database to reduce redundancy (duplicate data) and improve data integrity. It does this by dividing large, problematic tables into smaller, well-structured tables and defining relationships between them.</p>
+
+        <div class="grid-2">
+          <div class="box blue">
+            <h4>The Goal</h4>
+            <ul>
+              <li>Store each fact in <strong>one place</strong>.</li>
+              <li>Prevent inconsistent data.</li>
+              <li>Make inserts, updates, and deletes safe.</li>
+              <li>Make the design logical and maintainable.</li>
+            </ul>
+          </div>
+          <div class="box green">
+            <h4>The Core Idea</h4>
+            <p>A table should represent <strong>one kind of thing</strong> (one entity or one relationship), and every non-key attribute should depend on <strong>the key, the whole key, and nothing but the key</strong>.</p>
+            <p class="small muted">This famous phrase is a helpful memory aid (originally about 3NF/BCNF intuition).</p>
+          </div>
+        </div>
+
+        <div class="callout exam">
+          <strong>Exam definition (memorize):</strong> Normalization is a systematic technique of decomposing relations to eliminate data redundancy and undesirable anomalies (insertion, update, deletion anomalies) while preserving data integrity.
+        </div>
+      </section>
+
+      <!-- 2. FOUNDATIONS -->
+      <section class="card" id="foundations">
+        <h2>2. Foundations You Must Know</h2>
+        <p>Most normalization exam questions are impossible to solve without these basics. Master them first.</p>
+
+        <h3 id="keys">2.1 Keys</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Term</th>
+                <th>Meaning</th>
+                <th>Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Super Key</strong></td>
+                <td>Any set of one or more attributes that uniquely identifies a tuple (row). It may contain extra/unnecessary attributes.</td>
+                <td><code>{StudentID}</code>, <code>{StudentID, Name}</code>, <code>{Email}</code></td>
+              </tr>
+              <tr>
+                <td><strong>Candidate Key</strong></td>
+                <td>A <em>minimal</em> super key — no proper subset of it can uniquely identify a tuple. A table can have multiple candidate keys.</td>
+                <td><code>{StudentID}</code> and <code>{Email}</code></td>
+              </tr>
+              <tr>
+                <td><strong>Primary Key</strong></td>
+                <td>The candidate key chosen by the database designer as the main identifier. Cannot be NULL (in practice).</td>
+                <td>Choose <code>{StudentID}</code> as PK</td>
+              </tr>
+              <tr>
+                <td><strong>Alternate Key</strong></td>
+                <td>A candidate key that was <em>not</em> chosen as the primary key.</td>
+                <td><code>{Email}</code> if PK is <code>{StudentID}</code></td>
+              </tr>
+              <tr>
+                <td><strong>Composite Key</strong></td>
+                <td>A key made of two or more attributes.</td>
+                <td><code>{StudentID, CourseID}</code></td>
+              </tr>
+              <tr>
+                <td><strong>Prime Attribute</strong></td>
+                <td>An attribute that is part of <strong>any</strong> candidate key.</td>
+                <td>If CKs are <code>{A,B}</code> and <code>{C}</code>, primes are A, B, C</td>
+              </tr>
+              <tr>
+                <td><strong>Non-Prime Attribute</strong></td>
+                <td>An attribute that is not part of any candidate key.</td>
+                <td>All other attributes</td>
+              </tr>
+              <tr>
+                <td><strong>Foreign Key</strong></td>
+                <td>An attribute in one table that refers to the primary/candidate key of another table.</td>
+                <td><code>Order.CustomerID</code> references <code>Customer.CustomerID</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout tip">
+          <strong>Tip:</strong> Many 2NF/3NF mistakes happen because students only look at the primary key. Always find <strong>all candidate keys</strong> first. A prime attribute is any attribute in <em>any</em> candidate key.
+        </div>
+
+        <h3 id="fd">2.2 Functional Dependencies (FDs)</h3>
+        <p>A <strong>functional dependency</strong> is a constraint between two sets of attributes in a relation.</p>
+        <div class="schema">
+          Notation: <strong>X &rarr; Y</strong><br>
+          Read as: "X functionally determines Y" or "Y is functionally dependent on X"
+        </div>
+        <p><strong>Meaning:</strong> If two rows have the same value for X, they must have the same value for Y. In other words, each value of X is associated with exactly one value of Y.</p>
+
+        <div class="grid-2">
+          <div class="box">
+            <h4>Examples</h4>
+            <div class="fd-list">
+              <span class="fd">StudentID &rarr; StudentName</span>
+              <span class="fd">StudentID &rarr; DOB</span>
+              <span class="fd">{StudentID, CourseID} &rarr; Grade</span>
+              <span class="fd">CourseID &rarr; CourseName</span>
+            </div>
+            <p class="small">A student ID determines one student name. But a student ID alone does <em>not</em> determine a grade in an enrollment table (the grade depends on both student and course).</p>
+          </div>
+          <div class="box">
+            <h4>Important FD Types</h4>
+            <ul>
+              <li><strong>Trivial FD:</strong> Y is a subset of X. Example: <code>{A,B} &rarr; A</code>. Always true, not useful.</li>
+              <li><strong>Non-trivial FD:</strong> Y is not a subset of X.</li>
+              <li><strong>Completely non-trivial:</strong> X and Y have no common attributes.</li>
+              <li><strong>Partial dependency:</strong> A non-prime attribute depends on part of a composite candidate key.</li>
+              <li><strong>Transitive dependency:</strong> X &rarr; Y and Y &rarr; Z (and Y is not a key), so X determines Z indirectly.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>How to read FDs in exam questions:</strong> The left side is the <em>determinant</em>. The right side is the <em>dependent</em>. Ask: "If I know the left side value, do I know exactly one right side value?" If yes, the FD holds.
+        </div>
+
+        <h3 id="closure">2.3 Attribute Closure (X<sup>+</sup>) — The Most Useful Exam Tool</h3>
+        <p>The <strong>closure of an attribute set X</strong>, written as <strong>X<sup>+</sup></strong>, is the set of all attributes that can be functionally determined by X using the given FDs.</p>
+
+        <div class="box blue">
+          <h4>Why it matters</h4>
+          <ul>
+            <li>To check if X is a <strong>super key</strong>: compute X<sup>+</sup>. If it contains <strong>all attributes</strong> of the relation, X is a super key.</li>
+            <li>To check if an FD <code>X &rarr; Y</code> holds: compute X<sup>+</sup>. If Y is inside X<sup>+</sup>, the FD holds.</li>
+            <li>To find <strong>candidate keys</strong>: find minimal attribute sets whose closure contains all attributes.</li>
+          </ul>
+        </div>
+
+        <div class="example">
+          <div class="example-header">Worked Example: Finding Attribute Closure</div>
+          <div class="example-body">
+            <p><strong>Relation:</strong> R(A, B, C, D, E)</p>
+            <p><strong>FDs:</strong></p>
+            <div class="fd-list">
+              <span class="fd">A &rarr; B</span>
+              <span class="fd">B &rarr; C</span>
+              <span class="fd">C &rarr; D</span>
+              <span class="fd">D &rarr; E</span>
+            </div>
+            <p><strong>Find closure of A:</strong> A<sup>+</sup></p>
+            <ol class="steps">
+              <li>Start with A: A<sup>+</sup> = {A}</li>
+              <li>A &rarr; B, and A is known, so add B: A<sup>+</sup> = {A, B}</li>
+              <li>B &rarr; C, and B is known, so add C: A<sup>+</sup> = {A, B, C}</li>
+              <li>C &rarr; D, and C is known, so add D: A<sup>+</sup> = {A, B, C, D}</li>
+              <li>D &rarr; E, and D is known, so add E: A<sup>+</sup> = {A, B, C, D, E}</li>
+            </ol>
+            <p><strong>Result:</strong> A<sup>+</sup> = {A, B, C, D, E} = all attributes. Therefore, <strong>A is a candidate key</strong> (and also the only one here, since no smaller set exists and A appears on no right side as a dependent that could be derived from others alone).</p>
+          </div>
+        </div>
+
+        <div class="example">
+          <div class="example-header">Worked Example: Finding Candidate Keys</div>
+          <div class="example-body">
+            <p><strong>Relation:</strong> R(A, B, C, D)</p>
+            <p><strong>FDs:</strong> A &rarr; B, B &rarr; C, C &rarr; D</p>
+            <p><strong>Method:</strong></p>
+            <ul>
+              <li>Attributes that never appear on the right side must be in every candidate key. Here, A never appears on the right side &rarr; A must be in the key.</li>
+              <li>Try A<sup>+</sup> = {A,B,C,D} = all attributes. Yes.</li>
+              <li>Is A minimal? It has only one attribute, so yes.</li>
+            </ul>
+            <p><strong>Candidate key:</strong> {A}</p>
+            <div class="divider"></div>
+            <p><strong>Harder case:</strong> R(A,B,C,D,E), FDs: AB &rarr; C, C &rarr; D, D &rarr; E, E &rarr; A</p>
+            <ul>
+              <li>A and B appear only on the left in some places? Check carefully: A appears on right (E&rarr;A), B never appears on right. So B must be in every key.</li>
+              <li>Try B alone: B<sup>+</sup> = {B} &mdash; not enough.</li>
+              <li>Try AB: AB<sup>+</sup> = {A,B,C,D,E} &mdash; all attributes. Candidate key!</li>
+              <li>Try BC: BC<sup>+</sup> = {B,C,D,E,A} &mdash; all attributes. Candidate key!</li>
+              <li>Try BD: BD<sup>+</sup> = {B,D,E,A,C} &mdash; all attributes. Candidate key!</li>
+              <li>Try BE: BE<sup>+</sup> = {B,E,A,C,D} &mdash; all attributes. Candidate key!</li>
+            </ul>
+            <p><strong>Candidate keys:</strong> {A,B}, {B,C}, {B,D}, {B,E}. <strong>Prime attributes:</strong> A,B,C,D,E (all of them!).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. ANOMALIES -->
+      <section class="card" id="anomalies">
+        <h2>3. Data Anomalies (The Problem Normalization Solves)</h2>
+        <p>When a table is poorly designed (unnormalized), it suffers from three classic anomalies. Exams love asking you to identify these.</p>
+
+        <div class="example">
+          <div class="example-header">Example: Badly Designed Table</div>
+          <div class="example-body">
+            <p><strong>STUDENT_COURSE</strong> (unnormalized)</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>StudentID</th>
+                    <th>StudentName</th>
+                    <th>DeptID</th>
+                    <th>DeptName</th>
+                    <th>CourseID</th>
+                    <th>CourseName</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>101</td><td>Alice</td><td>D1</td><td>Computer Science</td><td>C01</td><td>DBMS</td></tr>
+                  <tr><td>101</td><td>Alice</td><td>D1</td><td>Computer Science</td><td>C02</td><td>Networks</td></tr>
+                  <tr><td>102</td><td>Bob</td><td>D2</td><td>Mathematics</td><td>C01</td><td>DBMS</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="small muted">Primary key is (StudentID, CourseID). Notice the repeated data.</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="box red">
+            <span class="label red">Anomaly 1</span>
+            <h4>Insertion Anomaly</h4>
+            <p>You cannot insert certain data because other data is missing.</p>
+            <p class="small"><strong>Example:</strong> You cannot add a new department (D3, Physics) until at least one student enrolls in a course from that context in this table. You also can't add a new course with no enrolled student easily.</p>
+          </div>
+          <div class="box yellow">
+            <span class="label yellow">Anomaly 2</span>
+            <h4>Update Anomaly</h4>
+            <p>The same fact is stored in multiple rows, so updating it requires changing every copy. Missing one causes inconsistency.</p>
+            <p class="small"><strong>Example:</strong> If "Computer Science" is renamed to "Computing", you must update every row for Alice. If you miss one row, the data becomes inconsistent.</p>
+          </div>
+          <div class="box red">
+            <span class="label red">Anomaly 3</span>
+            <h4>Deletion Anomaly</h4>
+            <p>Deleting one fact accidentally deletes another useful fact.</p>
+            <p class="small"><strong>Example:</strong> If Bob drops C01 and that row is deleted, we also lose the fact that Bob belongs to the Mathematics department (if this was his only row).</p>
+          </div>
+        </div>
+
+        <div class="callout exam">
+          <strong>Exam tip:</strong> When asked to "explain anomalies with example," use a small table like the one above and give one concrete sentence for each anomaly. Concrete examples score better than definitions alone.
+        </div>
+      </section>      <!-- 4. 1NF -->
+      <section class="card" id="1nf">
+        <h2>4. First Normal Form (1NF)</h2>
+        <p class="lead">1NF is about making the table <strong>atomic</strong> and properly structured as a relation.</p>
+
+        <div class="box blue">
+          <h4>Rule (Definition)</h4>
+          <p>A relation is in <strong>1NF</strong> if:</p>
+          <ul>
+            <li>Every attribute contains only <strong>atomic (indivisible) values</strong> — no lists, sets, or repeating groups.</li>
+            <li>Each record is unique (identifiable by a key).</li>
+            <li>Each column holds values of a single type/domain.</li>
+            <li>The order of rows/columns does not matter (a property of relations in general).</li>
+          </ul>
+        </div>
+
+        <div class="callout exam">
+          <strong>Exam definition (short):</strong> A table is in 1NF if all its attributes have atomic (single-valued) values and there are no repeating groups.
+        </div>
+
+        <h3>What Violates 1NF?</h3>
+        <div class="grid-2">
+          <div class="box red">
+            <h4>Violation: Multi-valued attribute</h4>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>StudentID</th><th>Name</th><th>PhoneNumbers</th></tr></thead>
+                <tbody>
+                  <tr><td>101</td><td>Alice</td><td class="bad">9876543210, 9123456780</td></tr>
+                  <tr><td>102</td><td>Bob</td><td>9988776655</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="small">PhoneNumbers contains multiple values in one cell.</p>
+          </div>
+          <div class="box red">
+            <h4>Violation: Repeating groups</h4>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>StudentID</th><th>Name</th><th>Course1</th><th>Course2</th><th>Course3</th></tr></thead>
+                <tbody>
+                  <tr><td>101</td><td>Alice</td><td class="bad">DBMS</td><td class="bad">OS</td><td class="bad">CN</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="small">Repeating course columns (Course1/2/3) are a repeating group.</p>
+          </div>
+        </div>
+
+        <h3>How to Convert to 1NF</h3>
+        <ol class="steps">
+          <li>Identify columns with multiple values or repeating groups.</li>
+          <li>For multi-valued columns: create separate rows for each value (and make sure the key is updated), <em>or</em> move the multi-valued attribute to a new table.</li>
+          <li>For repeating groups: create a separate table with one row per repeated item.</li>
+          <li>Ensure every cell is atomic and every row is uniquely identifiable.</li>
+        </ol>
+
+        <div class="example">
+          <div class="example-header">Conversion to 1NF (Solution)</div>
+          <div class="example-body">
+            <p><strong>Option A — Separate rows (good when simple):</strong></p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>StudentID</th><th>Name</th><th>PhoneNumber</th></tr></thead>
+                <tbody>
+                  <tr><td>101</td><td>Alice</td><td class="good">9876543210</td></tr>
+                  <tr><td>101</td><td>Alice</td><td class="good">9123456780</td></tr>
+                  <tr><td>102</td><td>Bob</td><td class="good">9988776655</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="small muted">Now atomic. But note: this introduces redundancy (Alice repeated). The key becomes (StudentID, PhoneNumber). Further normalization (2NF/3NF) or a better decomposition fixes this.</p>
+            <p><strong>Option B — Better decomposition (preferred):</strong></p>
+            <div class="schema">
+              STUDENT(<span class="pk">StudentID</span>, Name)<br>
+              STUDENT_PHONE(<span class="pk">StudentID</span>, <span class="pk">PhoneNumber</span>)
+            </div>
+            <p class="small">This is atomic and also avoids redundancy. In exams, either approach may be acceptable unless asked for full normalization.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. 2NF -->
+      <section class="card" id="2nf">
+        <h2>5. Second Normal Form (2NF)</h2>
+        <p class="lead">2NF removes <strong>partial dependencies</strong>. It matters when the table has a <strong>composite primary/candidate key</strong>.</p>
+
+        <div class="box blue">
+          <h4>Rule (Definition)</h4>
+          <p>A relation is in <strong>2NF</strong> if:</p>
+          <ul>
+            <li>It is already in <strong>1NF</strong>, and</li>
+            <li>Every non-prime attribute is <strong>fully functionally dependent</strong> on every candidate key (i.e., no non-prime attribute depends on only a <em>part</em> of a composite candidate key).</li>
+          </ul>
+        </div>
+
+        <div class="callout">
+          <strong>Key idea:</strong> If a non-key attribute depends on only half of a composite key, move it to a table where that half is the key.
+        </div>
+
+        <div class="callout tip">
+          <strong>Quick shortcut:</strong> If a relation has a <strong>single-attribute primary key</strong> (and is in 1NF), it is automatically in 2NF. Partial dependency is impossible when the key has only one attribute.
+        </div>
+
+        <h3>What is a Partial Dependency?</h3>
+        <p>Given a composite key {A, B} and a non-prime attribute C:</p>
+        <ul>
+          <li><span class="good">Full dependency:</span> {A, B} &rarr; C, and neither A &rarr; C nor B &rarr; C alone.</li>
+          <li><span class="bad">Partial dependency:</span> {A, B} &rarr; C, but also A &rarr; C (or B &rarr; C). C depends on part of the key.</li>
+        </ul>
+
+        <div class="example">
+          <div class="example-header">Worked Example: 1NF to 2NF</div>
+          <div class="example-body">
+            <p><strong>Relation:</strong></p>
+            <div class="schema">
+              ENROLLMENT(<span class="pk">StudentID</span>, <span class="pk">CourseID</span>, StudentName, CourseName, Grade)
+            </div>
+            <p><strong>Candidate key:</strong> {StudentID, CourseID}</p>
+            <p><strong>Functional dependencies:</strong></p>
+            <div class="fd-list">
+              <span class="fd">StudentID &rarr; StudentName</span>
+              <span class="fd">CourseID &rarr; CourseName</span>
+              <span class="fd">{StudentID, CourseID} &rarr; Grade</span>
+            </div>
+
+            <p><strong>Check for partial dependencies:</strong></p>
+            <ul>
+              <li><code>StudentName</code> depends on <code>StudentID</code> only — which is <span class="bad">part of the composite key</span>. Partial dependency!</li>
+              <li><code>CourseName</code> depends on <code>CourseID</code> only — <span class="bad">partial dependency</span>.</li>
+              <li><code>Grade</code> depends on the <span class="good">whole key</span> {StudentID, CourseID}. OK.</li>
+            </ul>
+
+            <p><strong>Decompose into 2NF:</strong></p>
+            <div class="schema">
+              STUDENT(<span class="pk">StudentID</span>, StudentName)<br>
+              COURSE(<span class="pk">CourseID</span>, CourseName)<br>
+              ENROLLMENT(<span class="pk">StudentID</span>, <span class="pk">CourseID</span>, Grade)
+            </div>
+            <p><strong>Why this works:</strong> Each non-key attribute now depends on the whole key of its own table. Redundancy and anomalies are greatly reduced.</p>
+          </div>
+        </div>
+
+        <div class="callout warn">
+          <strong>Common exam mistake:</strong> Students remove only one partial dependency and forget the other. Always check <em>every</em> non-prime attribute against <em>every</em> part of <em>every</em> candidate key.
+        </div>
+      </section>
+
+      <!-- 6. 3NF -->
+      <section class="card" id="3nf">
+        <h2>6. Third Normal Form (3NF)</h2>
+        <p class="lead">3NF removes <strong>transitive dependencies</strong> among non-prime attributes.</p>
+
+        <div class="box blue">
+          <h4>Rule (Definition)</h4>
+          <p>A relation is in <strong>3NF</strong> if:</p>
+          <ul>
+            <li>It is already in <strong>2NF</strong>, and</li>
+            <li>No non-prime attribute is <strong>transitively dependent</strong> on any candidate key.</li>
+          </ul>
+          <p><strong>Equivalent FD-based definition (very useful for exams):</strong> For every non-trivial FD <code>X &rarr; A</code>, at least one of these holds:</p>
+          <ul>
+            <li><code>X</code> is a super key, OR</li>
+            <li><code>A</code> is a prime attribute.</li>
+          </ul>
+        </div>
+
+        <h3>What is a Transitive Dependency?</h3>
+        <p>A non-prime attribute depends on another non-prime attribute, which depends on the key.</p>
+        <div class="schema">
+          Key &rarr; NonPrime1 &rarr; NonPrime2<br>
+          (and NonPrime1 is not a candidate key)
+        </div>
+        <p>This means NonPrime2 depends on the key <em>indirectly</em> through NonPrime1. That's the problem.</p>
+
+        <div class="example">
+          <div class="example-header">Worked Example: 2NF to 3NF</div>
+          <div class="example-body">
+            <p><strong>Relation:</strong></p>
+            <div class="schema">
+              EMPLOYEE(<span class="pk">EmpID</span>, EmpName, DeptID, DeptName, DeptLocation)
+            </div>
+            <p><strong>Candidate key:</strong> {EmpID}</p>
+            <p><strong>Functional dependencies:</strong></p>
+            <div class="fd-list">
+              <span class="fd">EmpID &rarr; EmpName</span>
+              <span class="fd">EmpID &rarr; DeptID</span>
+              <span class="fd">DeptID &rarr; DeptName</span>
+              <span class="fd">DeptID &rarr; DeptLocation</span>
+            </div>
+
+            <p><strong>Check:</strong></p>
+            <ul>
+              <li>Is it in 1NF? Yes, all atomic.</li>
+              <li>Is it in 2NF? Yes, key is single-attribute (no partial dependency possible).</li>
+              <li>Transitive dependency? <code>EmpID &rarr; DeptID</code> and <code>DeptID &rarr; DeptName</code>. So EmpID determines DeptName <span class="bad">transitively through DeptID</span>. Same for DeptLocation.</li>
+              <li>Also note: in <code>DeptID &rarr; DeptName</code>, DeptID is not a super key and DeptName is not prime. So this violates 3NF.</li>
+            </ul>
+
+            <p><strong>Decompose into 3NF:</strong></p>
+            <div class="schema">
+              EMPLOYEE(<span class="pk">EmpID</span>, EmpName, DeptID)<br>
+              DEPARTMENT(<span class="pk">DeptID</span>, DeptName, DeptLocation)
+            </div>
+            <p class="small">EmpID is a foreign key in EMPLOYEE referencing DEPARTMENT. Each fact is now stored once.</p>
+          </div>
+        </div>
+
+        <div class="callout exam">
+          <strong>How to answer in exams:</strong> (1) State the key. (2) List FDs. (3) Show which FD causes transitive dependency: "X &rarr; Y &rarr; Z, where Y is not a candidate key and Z is non-prime." (4) Decompose by placing the determining non-key attribute and its dependents into a new relation.
+        </div>
+      </section>
+      <!-- 7. BCNF -->
+      <section class="card" id="bcnf">
+        <h2>7. Boyce-Codd Normal Form (BCNF)</h2>
+        <p class="lead">BCNF is a stronger version of 3NF. It handles certain anomalies that 3NF can still allow, especially when a table has multiple overlapping candidate keys.</p>
+
+        <div class="box blue">
+          <h4>Rule (Definition)</h4>
+          <p>A relation is in <strong>BCNF</strong> if for every non-trivial functional dependency <code>X &rarr; Y</code>:</p>
+          <ul>
+            <li><code>X</code> is a <strong>super key</strong>.</li>
+          </ul>
+          <p class="small muted">That's it. BCNF is simple to state but stricter than 3NF.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="box">
+            <h4>3NF vs BCNF</h4>
+            <p>For a non-trivial FD <code>X &rarr; A</code>:</p>
+            <ul>
+              <li><strong>3NF allows</strong> it if X is a super key <em>OR</em> A is a prime attribute.</li>
+              <li><strong>BCNF allows</strong> it only if X is a super key.</li>
+            </ul>
+            <p class="small">So BCNF removes the "prime attribute" exception. This makes BCNF stricter.</p>
+          </div>
+          <div class="box yellow">
+            <h4>When does 3NF but not BCNF happen?</h4>
+            <p>Usually when:</p>
+            <ul>
+              <li>There are <strong>two or more candidate keys</strong>,</li>
+              <li>They are <strong>composite</strong>, and</li>
+              <li>They <strong>overlap</strong> (share an attribute).</li>
+            </ul>
+            <p class="small">If a table has only one candidate key, 3NF and BCNF are often equivalent in practice for exam cases.</p>
+          </div>
+        </div>
+
+        <div class="example">
+          <div class="example-header">Classic Example: 3NF but NOT BCNF</div>
+          <div class="example-body">
+            <p><strong>Relation:</strong></p>
+            <div class="schema">
+              TEACHING(<span class="pk">Student</span>, <span class="pk">Course</span>, Instructor)
+            </div>
+            <p><strong>Assumptions (business rules):</strong></p>
+            <ul>
+              <li>For each course, one instructor teaches it (one instructor per course for this example).</li>
+              <li>An instructor teaches only one course.</li>
+              <li>A student can take many courses, and a course can have many students.</li>
+            </ul>
+            <p><strong>Functional dependencies:</strong></p>
+            <div class="fd-list">
+              <span class="fd">{Student, Course} &rarr; Instructor</span>
+              <span class="fd">Instructor &rarr; Course</span>
+            </div>
+
+            <p><strong>Candidate keys:</strong></p>
+            <ul>
+              <li>{Student, Course} &mdash; determines Instructor. Yes.</li>
+              <li>{Student, Instructor} &mdash; since Instructor &rarr; Course, this determines Course too. Yes.</li>
+            </ul>
+            <p>Prime attributes: Student, Course, Instructor (all are prime!).</p>
+
+            <p><strong>Check 3NF:</strong></p>
+            <ul>
+              <li><code>{Student, Course} &rarr; Instructor</code>: left side is a super key. OK.</li>
+              <li><code>Instructor &rarr; Course</code>: left side (Instructor) is <span class="bad">not a super key</span>. But the right side (Course) is a <span class="good">prime attribute</span>. So 3NF allows it.</li>
+            </ul>
+            <p><strong>Conclusion: The relation is in 3NF.</strong></p>
+
+            <p><strong>Check BCNF:</strong></p>
+            <ul>
+              <li><code>Instructor &rarr; Course</code>: Instructor is not a super key. BCNF requires the determinant to be a super key. <span class="bad">Violation!</span></li>
+            </ul>
+            <p><strong>Conclusion: NOT in BCNF.</strong></p>
+
+            <p><strong>Decompose into BCNF:</strong></p>
+            <div class="schema">
+              INSTRUCTOR_COURSE(<span class="pk">Instructor</span>, Course)<br>
+              STUDENT_INSTRUCTOR(<span class="pk">Student</span>, <span class="pk">Instructor</span>)
+            </div>
+            <p class="small">Now every determinant is a super key. Note: this decomposition loses the FD {Student, Course} &rarr; Instructor in a direct way? We should check dependency preservation (see section 10). This is a classic example where BCNF can sacrifice dependency preservation.</p>
+          </div>
+        </div>
+
+        <div class="callout danger">
+          <strong>Important trade-off:</strong> BCNF removes more redundancy, but a BCNF decomposition is not always <strong>dependency-preserving</strong>. 3NF is always achievable with both lossless join and dependency preservation. Exams often ask about this trade-off.
+        </div>
+      </section>
+
+      <!-- 8. COMPARISON -->
+      <section class="card" id="compare">
+        <h2>8. Normal Forms Comparison (Quick Reference)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Normal Form</th>
+                <th>Requirement</th>
+                <th>What It Eliminates</th>
+                <th>Main Clue in Exams</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1NF</strong></td>
+                <td>Atomic values; no repeating groups; each row identifiable.</td>
+                <td>Multi-valued attributes / repeating groups.</td>
+                <td>Cells contain lists, or columns repeat like Course1, Course2...</td>
+              </tr>
+              <tr>
+                <td><strong>2NF</strong></td>
+                <td>In 1NF + no partial dependency of a non-prime attribute on any candidate key.</td>
+                <td>Partial dependencies (redundancy caused by part of a composite key).</td>
+                <td>Composite key and some attribute depends on only part of it.</td>
+              </tr>
+              <tr>
+                <td><strong>3NF</strong></td>
+                <td>In 2NF + no transitive dependency of non-prime attributes on any candidate key.</td>
+                <td>Transitive dependencies.</td>
+                <td>Non-key attribute depends on another non-key attribute.</td>
+              </tr>
+              <tr>
+                <td><strong>BCNF</strong></td>
+                <td>For every non-trivial FD X &rarr; Y, X is a super key.</td>
+                <td>All redundancy based on functional dependencies (stronger than 3NF).</td>
+                <td>A determinant is not a super key (often with overlapping candidate keys).</td>
+              </tr>
+              <tr>
+                <td><strong>4NF</strong></td>
+                <td>In BCNF + no non-trivial multi-valued dependencies (except when determinant is a super key).</td>
+                <td>Independent multi-valued facts stored in one table.</td>
+                <td>Two independent 1-to-many attributes for the same key.</td>
+              </tr>
+              <tr>
+                <td><strong>5NF</strong></td>
+                <td>In 4NF + no join dependency that is not implied by candidate keys.</td>
+                <td>Redundancy from reconstructing data via joins incorrectly handled.</td>
+                <td>Rare in exams; involves join dependencies.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout tip">
+          <strong>Memory aid:</strong> 1NF = atomic values. 2NF = whole key. 3NF = nothing but the key. BCNF = every determinant is a key.
+        </div>
+      </section>
+
+      <!-- 9. WORKFLOW -->
+      <section class="card" id="workflow">
+        <h2>9. Step-by-Step Exam Workflow (How to Solve Normalization Questions)</h2>
+        <p>When an exam gives you a relation and FDs and asks you to normalize, follow this process.</p>
+
+        <ol class="steps">
+          <li>
+            <strong>Write down the relation and all FDs clearly.</strong>
+            <br><span class="muted small">Example: R(A,B,C,D,E), FDs: A&rarr;B, BC&rarr;D, D&rarr;E</span>
+          </li>
+          <li>
+            <strong>Find all candidate keys using attribute closures.</strong>
+            <br><span class="muted small">Check which attributes never appear on the right side — they must be in every key. Combine them with others as needed and compute closures.</span>
+          </li>
+          <li>
+            <strong>Identify prime and non-prime attributes.</strong>
+            <br><span class="muted small">Prime = in any candidate key. Non-prime = in none.</span>
+          </li>
+          <li>
+            <strong>Check 1NF.</strong>
+            <br><span class="muted small">Are there multi-valued attributes or repeating groups? If yes, make them atomic.</span>
+          </li>
+          <li>
+            <strong>Check 2NF.</strong>
+            <br><span class="muted small">For each non-prime attribute, see if it depends on only part of any composite candidate key. If yes, decompose.</span>
+          </li>
+          <li>
+            <strong>Check 3NF.</strong>
+            <br><span class="muted small">For each non-trivial FD X&rarr;A, is X a super key OR is A prime? If neither, it's a 3NF violation (often transitive). Decompose.</span>
+          </li>
+          <li>
+            <strong>Check BCNF.</strong>
+            <br><span class="muted small">For each non-trivial FD X&rarr;A, is X a super key? If not, decompose.</span>
+          </li>
+          <li>
+            <strong>For each decomposition, state the new relations, their keys, and the FDs they preserve.</strong>
+            <br><span class="muted small">Also mention whether the decomposition is lossless and dependency-preserving if the question asks.</span>
+          </li>
+        </ol>
+
+        <div class="example">
+          <div class="example-header">Full Worked Example: Normalize to BCNF</div>
+          <div class="example-body">
+            <p><strong>Given:</strong> R(StudentID, StudentName, CourseID, CourseName, Instructor, InstructorOffice)</p>
+            <p><strong>FDs:</strong></p>
+            <div class="fd-list">
+              <span class="fd">StudentID &rarr; StudentName</span>
+              <span class="fd">CourseID &rarr; CourseName, Instructor</span>
+              <span class="fd">Instructor &rarr; InstructorOffice</span>
+              <span class="fd">{StudentID, CourseID} &rarr; (all attributes)</span>
+            </div>
+
+            <p><strong>Step 1 — Candidate key:</strong></p>
+            <p>StudentID and CourseID never appear alone on the right in a way that derives them; try {StudentID, CourseID}<sup>+</sup>:</p>
+            <p>{StudentID, CourseID} &rarr; StudentID, CourseID, StudentName (by StudentID&rarr;StudentName), CourseName, Instructor (by CourseID&rarr;...), InstructorOffice (by Instructor&rarr;...). So closure = all attributes.</p>
+            <p><strong>Candidate key:</strong> {StudentID, CourseID}. Prime attributes: StudentID, CourseID. All others are non-prime.</p>
+
+            <p><strong>Step 2 — 1NF:</strong> All attributes atomic. <span class="good">In 1NF.</span></p>
+
+            <p><strong>Step 3 — 2NF:</strong> Composite key exists. Check partial dependencies:</p>
+            <ul>
+              <li>StudentID &rarr; StudentName <span class="bad">(partial dependency: StudentID is part of key)</span></li>
+              <li>CourseID &rarr; CourseName, Instructor <span class="bad">(partial dependency)</span></li>
+              <li>Instructor &rarr; InstructorOffice is not on a key part directly, but we'll see it in 3NF.</li>
+            </ul>
+            <p><strong>2NF decomposition:</strong></p>
+            <div class="schema">
+              STUDENT(<span class="pk">StudentID</span>, StudentName)<br>
+              COURSE(<span class="pk">CourseID</span>, CourseName, Instructor, InstructorOffice)<br>
+              ENROLLMENT(<span class="pk">StudentID</span>, <span class="pk">CourseID</span>)
+            </div>
+
+            <p><strong>Step 4 — 3NF:</strong> Check each relation.</p>
+            <ul>
+              <li>STUDENT: only StudentID&rarr;StudentName. Key is StudentID. OK.</li>
+              <li>ENROLLMENT: all key attributes. OK.</li>
+              <li>COURSE: CourseID&rarr;CourseName, Instructor and Instructor&rarr;InstructorOffice. Here CourseID&rarr;Instructor and Instructor&rarr;InstructorOffice means InstructorOffice depends transitively on CourseID through Instructor. Also Instructor is not a super key and InstructorOffice is non-prime. <span class="bad">3NF violation.</span></li>
+            </ul>
+            <p><strong>3NF decomposition:</strong></p>
+            <div class="schema">
+              STUDENT(<span class="pk">StudentID</span>, StudentName)<br>
+              COURSE(<span class="pk">CourseID</span>, CourseName, Instructor)<br>
+              INSTRUCTOR(<span class="pk">Instructor</span>, InstructorOffice)<br>
+              ENROLLMENT(<span class="pk">StudentID</span>, <span class="pk">CourseID</span>)
+            </div>
+
+            <p><strong>Step 5 — BCNF:</strong> Check each relation.</p>
+            <ul>
+              <li>STUDENT: determinant StudentID is a super key. OK.</li>
+              <li>INSTRUCTOR: determinant Instructor is a super key. OK.</li>
+              <li>ENROLLMENT: only composite key FD. OK.</li>
+              <li>COURSE: CourseID&rarr;CourseName, Instructor — CourseID is the key/super key. OK.</li>
+            </ul>
+            <p><strong class="good">All relations are in BCNF.</strong></p>
+          </div>
+        </div>
+      </section>
+      <!-- 10. DECOMPOSITION -->
+      <section class="card" id="decomposition">
+        <h2>10. Good Decomposition: Lossless Join &amp; Dependency Preservation</h2>
+        <p>Normalization splits tables. But a bad split can lose information or lose constraints. A good decomposition should satisfy these properties.</p>
+
+        <div class="grid-2">
+          <div class="box green">
+            <span class="label green">Property 1</span>
+            <h4>Lossless Join (No Information Loss)</h4>
+            <p>When you decompose R into R1 and R2, joining R1 and R2 back should give exactly the original R — no extra rows, no missing rows.</p>
+            <p><strong>Test (for 2 relations):</strong> The decomposition of R into R1 and R2 is lossless if:</p>
+            <ul>
+              <li>R1 &#8746; R2 = R (you didn't lose attributes)</li>
+              <li>R1 &#8745; R2 &ne; &empty;</li>
+              <li>The common attribute(s) R1 &#8745; R2 form a <strong>super key</strong> of R1 or of R2.</li>
+            </ul>
+            <p class="small">This is the most common exam test.</p>
+          </div>
+          <div class="box blue">
+            <span class="label blue">Property 2</span>
+            <h4>Dependency Preservation</h4>
+            <p>All original functional dependencies can still be checked/enforced using the decomposed tables (without joining them back).</p>
+            <p>Formally: the union of FDs preserved in R1, R2, ... is equivalent to the original FD set F.</p>
+            <p class="small"><strong>Why it matters:</strong> If a dependency is lost, the DBMS can't enforce that business rule without expensive joins during updates.</p>
+          </div>
+        </div>
+
+        <div class="example">
+          <div class="example-header">Lossless Join Test Example</div>
+          <div class="example-body">
+            <p><strong>R(A, B, C)</strong> with FD: A &rarr; B</p>
+            <p><strong>Decomposition:</strong> R1(A, B), R2(A, C)</p>
+            <ul>
+              <li>Common attribute = {A}</li>
+              <li>Is A a super key of R1? A<sup>+</sup> = {A,B} which covers R1. Yes.</li>
+            </ul>
+            <p><span class="good">Lossless join.</span></p>
+            <div class="divider"></div>
+            <p><strong>Bad decomposition:</strong> R1(A, B), R2(B, C) (common attribute is B)</p>
+            <ul>
+              <li>Common attribute = {B}</li>
+              <li>Is B a super key of R1? B<sup>+</sup> = {B} — no, does not cover A.</li>
+              <li>Is B a super key of R2? B<sup>+</sup> = {B} — no.</li>
+            </ul>
+            <p><span class="bad">Not guaranteed lossless (lossy decomposition).</span></p>
+          </div>
+        </div>
+
+        <div class="callout exam">
+          <strong>Exam answer template:</strong> "The decomposition is lossless because R1 &#8745; R2 = {X} and X is a key/super key of R1 (since X &rarr; ...)."
+        </div>
+
+        <h3>The Trade-off You Should Remember</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Goal</th><th>Lossless Join</th><th>Dependency Preservation</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>3NF decomposition</strong></td><td class="good">Always possible</td><td class="good">Always possible</td></tr>
+              <tr><td><strong>BCNF decomposition</strong></td><td class="good">Always possible</td><td class="bad">Not always possible</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 11. HIGHER NF -->
+      <section class="card" id="higher">
+        <h2>11. 4NF &amp; 5NF (Quick Exam Overview)</h2>
+        <p>Most exams focus on 1NF–BCNF. But you should know what 4NF and 5NF are.</p>
+
+        <div class="grid-2">
+          <div class="box">
+            <h4>Fourth Normal Form (4NF)</h4>
+            <p>Deals with <strong>multi-valued dependencies (MVDs)</strong>.</p>
+            <p>A relation is in 4NF if it is in BCNF and has no non-trivial multi-valued dependency <code>X ->> Y</code> unless X is a super key.</p>
+            <p><strong>Typical problem:</strong> A table stores two independent multi-valued facts about the same entity.</p>
+            <div class="schema small">
+              EMPLOYEE_SKILL_LANGUAGE(EmpID, Skill, Language)<br>
+              <span class="muted">If an employee has multiple skills and multiple languages independently, storing them together creates redundant combinations.</span>
+            </div>
+            <p class="small"><strong>Fix:</strong> Split into EMPLOYEE_SKILL(EmpID, Skill) and EMPLOYEE_LANGUAGE(EmpID, Language).</p>
+          </div>
+          <div class="box">
+            <h4>Fifth Normal Form (5NF / PJNF)</h4>
+            <p>Deals with <strong>join dependencies</strong>.</p>
+            <p>A relation is in 5NF if it is in 4NF and every join dependency is implied by candidate keys. It means the table cannot be decomposed further without losing information.</p>
+            <p class="small">5NF is rare in practice and less common in exams. If asked, give the definition and mention join dependency.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12. WORKED PROBLEMS -->
+      <section class="card" id="worked">
+        <h2>12. Worked Exam Problems</h2>
+
+        <div class="example">
+          <div class="example-header">Problem 1: Identify the Normal Form</div>
+          <div class="example-body">
+            <p><strong>Question:</strong> Relation R(A,B,C,D) with FDs: A &rarr; B, B &rarr; C, A &rarr; D. What is the highest normal form?</p>
+            <details open>
+              <summary>Show answer</summary>
+              <div class="details-body">
+                <ol>
+                  <li><strong>Find key:</strong> A never appears on the right. A<sup>+</sup> = {A,B,C,D}. So candidate key = {A}.</li>
+                  <li><strong>Prime attributes:</strong> A only. Non-prime: B,C,D.</li>
+                  <li><strong>1NF:</strong> Assumed atomic. Yes.</li>
+                  <li><strong>2NF:</strong> Single-attribute key, no partial dependency. Yes.</li>
+                  <li><strong>3NF:</strong> Check B &rarr; C. Determinant B is not a super key (B<sup>+</sup>={B,C}), and C is not prime. This is a transitive dependency (A &rarr; B &rarr; C). <span class="bad">Violates 3NF.</span></li>
+                </ol>
+                <p><strong>Answer:</strong> The relation is in <strong>2NF</strong> but not in 3NF.</p>
+                <p><strong>3NF decomposition:</strong> R1(A,B,D), R2(B,C).</p>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="example">
+          <div class="example-header">Problem 2: Find Candidate Keys</div>
+          <div class="example-body">
+            <p><strong>Question:</strong> R(A,B,C,D,E) with FDs: AB &rarr; CD, D &rarr; E, C &rarr; A. Find all candidate keys.</p>
+            <details>
+              <summary>Show answer</summary>
+              <div class="details-body">
+                <p><strong>Observe:</strong> B never appears on the right side, so B must be in every candidate key. A appears on right (C&rarr;A) but also on left.</p>
+                <p>Try combinations containing B:</p>
+                <ul>
+                  <li><strong>AB:</strong> AB<sup>+</sup> = {A,B,C,D,E}. Yes. Minimal? A alone no, B alone no. <span class="good">Candidate key: AB</span></li>
+                  <li><strong>BC:</strong> BC<sup>+</sup> = {B,C,A,D,E} (C gives A, then AB gives CD? wait: we have A,B,C now, so AB&rarr;CD gives D, then D&rarr;E). Yes. <span class="good">Candidate key: BC</span></li>
+                  <li><strong>BD:</strong> BD<sup>+</sup> = {B,D,E} — missing A,C. No.</li>
+                  <li><strong>BE:</strong> BE<sup>+</sup> = {B,E} — no.</li>
+                  <li><strong>BDE/BCD etc.:</strong> BCD contains BC which is already a key, so not minimal. BDE not enough.</li>
+                </ul>
+                <p><strong>Answer:</strong> Candidate keys are <strong>{A,B}</strong> and <strong>{B,C}</strong>. Prime attributes: A, B, C. Non-prime: D, E.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="example">
+          <div class="example-header">Problem 3: Normalize to 3NF</div>
+          <div class="example-body">
+            <p><strong>Question:</strong> R(OrderID, OrderDate, CustomerID, CustomerName, CustomerCity, ProductID, ProductName, Qty) </p>
+            <p><strong>FDs:</strong> OrderID &rarr; OrderDate, CustomerID; CustomerID &rarr; CustomerName, CustomerCity; ProductID &rarr; ProductName; {OrderID, ProductID} &rarr; Qty</p>
+            <details>
+              <summary>Show answer</summary>
+              <div class="details-body">
+                <p><strong>Candidate key:</strong> {OrderID, ProductID} (OrderID gives customer info; ProductID gives product name; together they give Qty). Closure covers all attributes.</p>
+                <p><strong>1NF:</strong> Atomic. OK.</p>
+                <p><strong>2NF issues:</strong></p>
+                <ul>
+                  <li>OrderID &rarr; OrderDate, CustomerID, CustomerName, CustomerCity (partial dependency on OrderID)</li>
+                  <li>ProductID &rarr; ProductName (partial dependency on ProductID)</li>
+                </ul>
+                <p><strong>After 2NF:</strong></p>
+                <div class="schema">
+                  ORDER(<span class="pk">OrderID</span>, OrderDate, CustomerID, CustomerName, CustomerCity)<br>
+                  PRODUCT(<span class="pk">ProductID</span>, ProductName)<br>
+                  ORDER_ITEM(<span class="pk">OrderID</span>, <span class="pk">ProductID</span>, Qty)
+                </div>
+                <p><strong>3NF issue:</strong> In ORDER, OrderID &rarr; CustomerID and CustomerID &rarr; CustomerName, CustomerCity. Transitive dependency (CustomerID is not a key of ORDER).</p>
+                <p><strong>After 3NF:</strong></p>
+                <div class="schema">
+                  CUSTOMER(<span class="pk">CustomerID</span>, CustomerName, CustomerCity)<br>
+                  ORDER(<span class="pk">OrderID</span>, OrderDate, CustomerID)<br>
+                  PRODUCT(<span class="pk">ProductID</span>, ProductName)<br>
+                  ORDER_ITEM(<span class="pk">OrderID</span>, <span class="pk">ProductID</span>, Qty)
+                </div>
+                <p><span class="good">This is in 3NF (and also BCNF in this case).</span></p>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="example">
+          <div class="example-header">Problem 4: Is this BCNF?</div>
+          <div class="example-body">
+            <p><strong>Question:</strong> R(A,B,C) with FDs: AB &rarr; C, C &rarr; B. Is R in BCNF? If not, decompose.</p>
+            <details>
+              <summary>Show answer</summary>
+              <div class="details-body">
+                <p><strong>Candidate keys:</strong></p>
+                <ul>
+                  <li>AB<sup>+</sup> = {A,B,C}. Yes.</li>
+                  <li>AC<sup>+</sup> = {A,C,B} (C&rarr;B). Yes.</li>
+                </ul>
+                <p>Candidate keys: {A,B} and {A,C}. Prime attributes: A,B,C. No non-prime attributes.</p>
+                <p><strong>3NF check:</strong></p>
+                <ul>
+                  <li>AB &rarr; C: AB is super key. OK.</li>
+                  <li>C &rarr; B: C is not a super key, but B is prime. <span class="good">Satisfies 3NF.</span></li>
+                </ul>
+                <p><strong>BCNF check:</strong></p>
+                <ul>
+                  <li>C &rarr; B: C is not a super key. <span class="bad">Violates BCNF.</span></li>
+                </ul>
+                <p><strong>BCNF decomposition:</strong> Decompose using the violating FD C &rarr; B:</p>
+                <div class="schema">
+                  R1(<span class="pk">C</span>, B)<br>
+                  R2(<span class="pk">A</span>, <span class="pk">C</span>)
+                </div>
+                <p>Check lossless: common attribute is C. C is a key of R1. <span class="good">Lossless.</span></p>
+                <p>Dependency preservation: AB &rarr; C is not directly preserved in either R1 or R2 alone. <span class="bad">Not dependency-preserving.</span> (This is the classic trade-off.)</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13. PATTERNS -->
+      <section class="card" id="patterns">
+        <h2>13. Common Exam Question Patterns (and How to Answer)</h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Question Pattern</th>
+                <th>What the Examiner Expects</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>"Define normalization / normal forms."</strong></td>
+                <td>Give the definition, mention redundancy/anomalies, and list the normal forms in order.</td>
+              </tr>
+              <tr>
+                <td><strong>"Explain insertion/update/deletion anomalies with example."</strong></td>
+                <td>Show a small redundant table and give one concrete example for each anomaly.</td>
+              </tr>
+              <tr>
+                <td><strong>"What is a functional dependency?"</strong></td>
+                <td>Definition of X &rarr; Y with a clear example. Mention trivial/non-trivial if relevant.</td>
+              </tr>
+              <tr>
+                <td><strong>"Find candidate keys for relation R with given FDs."</strong></td>
+                <td>Use attribute closure. Show which attributes must be in the key (never on right side), test combinations, prove closure covers all attributes.</td>
+              </tr>
+              <tr>
+                <td><strong>"Normalize the given relation up to 3NF/BCNF."</strong></td>
+                <td>Show step by step: keys, prime/non-prime, check each NF, show the violating FD, decompose, state keys of new relations.</td>
+              </tr>
+              <tr>
+                <td><strong>"Is this relation in 2NF/3NF/BCNF? Justify."</strong></td>
+                <td>State the rule, test it against the given FDs, point to the exact FD that satisfies or violates it.</td>
+              </tr>
+              <tr>
+                <td><strong>"Differentiate 3NF and BCNF."</strong></td>
+                <td>BCNF requires determinant to be a super key for every non-trivial FD. 3NF also allows RHS to be a prime attribute. Give the classic overlapping-key example.</td>
+              </tr>
+              <tr>
+                <td><strong>"What is lossless join / dependency preserving decomposition?"</strong></td>
+                <td>Define both, give the lossless test (common attribute is super key of one relation), mention BCNF may lose dependency preservation.</td>
+              </tr>
+              <tr>
+                <td><strong>"Why is BCNF stronger than 3NF?"</strong></td>
+                <td>Because it removes the prime-attribute exception. Every BCNF relation is in 3NF, but not every 3NF relation is in BCNF.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout warn">
+          <strong>Answer-writing rule:</strong> Don't just name the normal form. Always show the <em>reason</em>: which key, which FD, which attribute is non-prime, and why it violates the rule.
+        </div>
+      </section>
+
+      <!-- 14. CHEAT SHEET -->
+      <section class="card" id="cheatsheet">
+        <h2>14. Quick Cheat Sheet (Last-Minute Revision)</h2>
+
+        <div class="grid-2">
+          <div class="box gray">
+            <h4>Definitions to memorize</h4>
+            <ul>
+              <li><strong>1NF:</strong> Atomic values, no repeating groups.</li>
+              <li><strong>2NF:</strong> 1NF + no partial dependency (non-prime depends on whole candidate key).</li>
+              <li><strong>3NF:</strong> 2NF + no transitive dependency (non-prime depends only on key).</li>
+              <li><strong>BCNF:</strong> For every non-trivial FD X&rarr;Y, X is a super key.</li>
+              <li><strong>FD X&rarr;Y:</strong> Same X value means same Y value.</li>
+              <li><strong>Candidate key:</strong> Minimal super key.</li>
+              <li><strong>Prime attribute:</strong> Part of any candidate key.</li>
+            </ul>
+          </div>
+          <div class="box gray">
+            <h4>Quick checks</h4>
+            <ul>
+              <li>Single-attribute key + 1NF &rArr; already 2NF.</li>
+              <li>No non-prime attributes &rArr; 3NF is satisfied.</li>
+              <li>All determinants are super keys &rArr; BCNF.</li>
+              <li>FD violates 3NF when: determinant is not super key <strong>and</strong> RHS is non-prime.</li>
+              <li>FD violates BCNF when: determinant is not super key.</li>
+              <li>Lossless join (2 tables): common attribute is key of one side.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>The Normalization Ladder</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>From</th>
+                <th>To</th>
+                <th>Remove</th>
+                <th>How</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Unnormalized</td>
+                <td>1NF</td>
+                <td>Repeating groups / multi-valued cells</td>
+                <td>Make values atomic; create separate rows or tables.</td>
+              </tr>
+              <tr>
+                <td>1NF</td>
+                <td>2NF</td>
+                <td>Partial dependencies</td>
+                <td>Move attributes that depend on part of a composite key into their own table.</td>
+              </tr>
+              <tr>
+                <td>2NF</td>
+                <td>3NF</td>
+                <td>Transitive dependencies</td>
+                <td>Move non-key attributes that depend on other non-key attributes into their own table.</td>
+              </tr>
+              <tr>
+                <td>3NF</td>
+                <td>BCNF</td>
+                <td>Determinants that are not super keys</td>
+                <td>Decompose on the violating FD (but check dependency preservation).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Common Mistakes to Avoid</h3>
+        <ul class="checklist">
+          <li>Forgetting to find <strong>all candidate keys</strong> (not just the primary key).</li>
+          <li>Calling an attribute non-prime when it is part of <em>some other</em> candidate key.</li>
+          <li>Checking 2NF when the key is a single attribute (it's already 2NF).</li>
+          <li>Decomposing but forgetting to keep the common attribute (foreign key) for a lossless join.</li>
+          <li>Claiming BCNF decomposition is always dependency-preserving (it is not).</li>
+          <li>Confusing "super key" with "candidate key" (candidate key is minimal).</li>
+          <li>Not showing the FDs/closures in the answer (steps earn marks).</li>
+        </ul>
+      </section>
+
+      <!-- 15. REAL-WORLD EXAMPLES -->
+      <section class="card" id="realworld">
+        <h2>15. Real-World Examples Gallery</h2>
+        <p class="lead">Every normal form appears in real systems. This gallery walks through realistic database scenarios for each form: the messy table, the dependencies that break the rule, and the clean decomposition. Use these as templates when an exam gives you an unfamiliar domain.</p>
+
+        <div class="callout tip">
+          <strong>How to use this section:</strong> For each example, first cover the solution and try to spot the violating dependency yourself. The domain (hospital, bank, shop, school) doesn't matter in exams — only the keys and FDs matter.
+        </div>
+
+        <h3>15.1 1NF in the Real World</h3>
+
+        <div class="example">
+          <div class="example-header">Example A — Hospital Patient Records (multi-valued + repeating groups)</div>
+          <div class="example-body">
+            <p><strong>Context:</strong> A clinic stores everything about a visit in one table.</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>PatientID</th><th>PatientName</th><th>PhoneNumbers</th><th>Diagnosis1</th><th>Diagnosis2</th></tr></thead>
+                <tbody>
+                  <tr><td>P01</td><td>Meera</td><td class="bad">98765..., 91234...</td><td>Fever</td><td>Cough</td></tr>
+                  <tr><td>P02</td><td>Arjun</td><td>99887...</td><td>Fracture</td><td>NULL</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>Violations:</strong> <code>PhoneNumbers</code> holds a list (non-atomic), and <code>Diagnosis1/2</code> is a repeating group (what if a patient has five diagnoses?).</p>
+            <p><strong>1NF solution:</strong></p>
+            <div class="schema">
+              PATIENT(<span class="pk">PatientID</span>, PatientName)<br>
+              PATIENT_PHONE(<span class="pk">PatientID</span>, <span class="pk">PhoneNumber</span>)<br>
+              VISIT(<span class="pk">VisitID</span>, PatientID, VisitDate, DoctorID)<br>
+              DIAGNOSIS(<span class="pk">VisitID</span>, <span class="pk">DiagnosisCode</span>)
+            </div>
+            <p class="small">Each phone is one row, each diagnosis is one row, and no column repeats.</p>
+          </div>
+        </div>
+
+        <div class="example">
+          <div class="example-header">Example B — E-commerce Order (items packed into one cell)</div>
+          <div class="example-body">
+            <p><strong>Context:</strong> An online store records orders like this:</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>OrderID</th><th>Customer</th><th>Items</th><th>Total</th></tr></thead>
+                <tbody>
+                  <tr><td>O100</td><td>Ravi</td><td class="bad">Laptop x1, Mouse x2, Keyboard x1</td><td>75000</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>Violation:</strong> <code>Items</code> is a multi-valued attribute; you cannot query "all orders containing a Mouse" efficiently, and you cannot enforce a foreign key to a product table.</p>
+            <p><strong>1NF solution:</strong></p>
+            <div class="schema">
+              CUSTOMER(<span class="pk">CustomerID</span>, CustomerName)<br>
+              ORDERS(<span class="pk">OrderID</span>, CustomerID, OrderDate)<br>
+              ORDER_ITEM(<span class="pk">OrderID</span>, <span class="pk">ProductID</span>, Quantity, UnitPrice)
+            </div>
+            <p class="small">Total is now derived (<code>SUM(Quantity * UnitPrice)</code>), not stored inside a text cell.</p>
+          </div>
+        </div>
+
+        <div class="example">
+          <div class="example-header">Example C — School Report Card (repeating subject columns)</div>
+          <div class="example-body">
+            <p><strong>Context:</strong> A school prints one row per student with fixed subject slots.</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>StudentID</th><th>Name</th><th>Subject1</th><th>Mark1</th><th>Subject2</th><th>Mark2</th><th>Subject3</th><th>Mark3</th></tr></thead>
+                <tbody>
+                  <tr><td>S1</td><td>Tanya</td><td>Math</td><td>88</td><td>Physics</td><td>91</td><td>Chem</td><td>79</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>Violation:</strong> Repeating groups. You can't add a fourth subject without changing the schema, and most slots are NULL for students with fewer subjects.</p>
+            <p><strong>1NF solution:</strong></p>
+            <div class="schema">
+              STUDENT(<span class="pk">StudentID</span>, Name)<br>
+              SUBJECT(<span class="pk">SubjectID</span>, SubjectName)<br>
+              MARK(<span class="pk">StudentID</span>, <span class="pk">SubjectID</span>, Mark)
+            </div>
+          </div>
+        </div>
+
+        <div class="example">
+          <div class="example-header">Example D — Library Catalog (multiple authors in one field)</div>
+          <div class="example-body">
+            <p><strong>Context:</strong> A library stores authors as free text.</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>ISBN</th><th>Title</th><th>Authors</th></tr></thead>
+                <tbody>
+                  <tr><td>978-81...</td><td>Distributed Systems</td><td class="bad">A. Sen, B. Rao, C. Das</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>Violation:</strong> Multi-valued <code>Authors</code>; searching by one author requires string matching, and author names get duplicated inconsistently.</p>
+            <p><strong>1NF solution:</strong></p>
+            <div class="schema">
+              BOOK(<span class="pk">ISBN</span>, Title, PublisherYear)<br>
+              AUTHOR(<span class="pk">AuthorID</span>, AuthorName)<br>
+              BOOK_AUTHOR(<span class="pk">ISBN</span>, <span class="pk">AuthorID</span>)
+            </div>
+          </div>
+        </div>
+
+        <div class="example">
+          <div class="example-header">Example E — HR Employee Skills (comma-separated skills)</div>
+          <div class="example-body">
+            <p><strong>Context:</strong> A company tracks employee skills in one text column: <code>"SQL, Python, React"</code>.</p>
+            <p><strong>Why it's a 1NF violation:</strong> The column is not atomic. "Find everyone who knows Python" becomes a fragile <code>LIKE</code> query, and typos ("Pythn") create fake skills.</p>
+            <p><strong>1NF solution:</strong></p>
+            <div class="schema">
+              EMPLOYEE(<span class="pk">EmpID</span>, Name, DepartmentID)<br>
+              EMPLOYEE_SKILL(<span class="pk">EmpID</span>, <span class="pk">SkillID</span>, ProficiencyLevel)
+            </div>
+          </div>
+        </div>
+
+        <h3>15.2 2NF in the Real World</h3>
+
+        <div class="example">
+          <div class="example-header">Example A — Retail Order Lines (product details depend on half the key)</div>
+          <div class="example-body">
+            <p><strong>Context:</strong> A shop records each order line.</p>
+            <div class="schema">
+              ORDER_ITEM(<span class="pk">OrderID</span>, <span class="pk">ProductID</span>, ProductName, Category, Quantity, UnitPrice)
+            </div>
+            <p><strong>FDs:</strong></p>
+            <div class="fd-list">
+              <span class="fd">ProductID &rarr; ProductName, Category</span>
+              <span class="fd">{OrderID, ProductID} &rarr; Quantity, UnitPrice</span>
+            </div>
+            <p><strong>Problem:</strong> <code>ProductName</code> and <code>Category</code> depend on <code>ProductID</code> only, which is <span class="bad">part of the composite key</span>. If a product is renamed, every order line must be updated.</p>
+            <p><strong>2NF solution:</strong></p>
+            <div class="schema">
+              PRODUCT(<span class="pk">ProductID</span>, ProductName, CategoryID)<br>
+              ORDER_ITEM(<span class="pk">OrderID</span>, <span class="pk">ProductID</span>, Quantity, UnitPrice)
+            </div>
+          </div>
+        </div>
+
+        <div class="example">
+          <div class="example-header">Example B — University Enrollment (student and course details mixed in)</div>
+          <div class="example-body">
+            <p><strong>Context:</strong> One table records who took what and got which grade.</p>
+            <div class="schema">
+              ENROLLMENT(<span class="pk">StudentID</span>, <span class="pk">CourseID</span>, StudentName, StudentEmail, CourseName, Credits, Grade)
+            </div>
+            <p><strong>FDs:</strong></p>
+            <div class="fd-list">
+              <span class="fd">StudentID &rarr; StudentName, StudentEmail</span>
+              <span class="fd">CourseID &rarr; CourseName, Credits</span>
+              <span class="fd">{StudentID, CourseID} &rarr; Grade</span>
+            </div>
+            <p><strong>Problem:</strong> Student details depend on half the key; course details depend on the other half. A student taking five courses repeats their email five times.</p>
+            <p><strong>2NF solution:</strong></p>
+            <div class="schema">
+              STUDENT(<span class="pk">StudentID</span>, StudentName, StudentEmail)<br>
+              COURSE(<span class="pk">CourseID</span>, CourseName, Credits)<br>
+              ENROLLMENT(<span class="pk">StudentID</span>, <span class="pk">CourseID</span>, Grade)
+            </div>
+          </div>
+        </div>
+
+        <div class="example">
+          <div class="example-header">Example C — Warehouse Stock (warehouse city and product name)</div>
+          <div class="example-body">
+            <p><strong>Context:</strong> Inventory is tracked per warehouse and product.</p>
+            <div class="schema">
+              STOCK(<span class="pk">WarehouseID</span>, <span class="pk">ProductID</span>, WarehouseCity, ProductName, SupplierName, Quantity)
+            </div>
+            <p><strong>FDs:</strong></p>
+            <div class="fd-list">
+              <span class="fd">WarehouseID &rarr; WarehouseCity</span>
+              <span class="fd">ProductID &rarr; ProductName, SupplierName</span>
+              <span class="fd">{WarehouseID, ProductID} &rarr; Quantity</span>
+            </div>
+            <p><strong>Problem:</strong> Warehouse city repeats for every product stocked there; product name repeats for every warehouse.</p>
+            <p><strong>2NF solution:</strong></p>
+            <div class="schema">
+              WAREHOUSE(<span class="pk">WarehouseID</span>, WarehouseCity)<br>
+              PRODUCT(<span class="pk">ProductID</span>, ProductName, SupplierName)<br>
+              STOCK(<span class="pk">WarehouseID</span>, <span class="pk">ProductID</span>, Quantity)
+            </div>
+          </div>
+        </div>
+
+        <div class="example">
+          <div class="example-header">Example D — Airline Ticket (flight route and passenger name)</div>
+          <div class="example-body">
+            <p><strong>Context:</strong> A booking table uses (FlightNo, PassengerID) as the key.</p>
+            <div class="schema">
+              TICKET(<span class="pk">FlightNo</span>, <span class="pk">PassengerID</span>, Route, DepartureTime, PassengerName, PassportNo, Seat, Fare)
+            </div>
+            <p><strong>FDs:</strong></p>
+            <div class="fd-list">
+              <span class="fd">FlightNo &rarr; Route, DepartureTime</span>
+              <span class="fd">PassengerID &rarr; PassengerName, PassportNo</span>
+              <span class="fd">{FlightNo, PassengerID} &rarr; Seat, Fare</span>
+            </div>
+            <p><strong>Problem:</strong> Route repeats for every passenger on the flight; passenger name repeats for every flight they take.</p>
+            <p><strong>2NF solution:</strong></p>
+            <div class="schema">
+              FLIGHT(<span class="pk">FlightNo</span>, Route, DepartureTime)<br>
+              PASSENGER(<span class="pk">PassengerID</span>, PassengerName, PassportNo)<br>
+              TICKET(<span class="pk">FlightNo</span>, <span class="pk">PassengerID</span>, Seat, Fare)
+            </div>
+          </div>
+        </div>
+
+        <div class="example">
+          <div class="example-header">Example E — Hospital Appointments (doctor specialty, patient phone)</div>
+          <div class="example-body">
+            <p><strong>Context:</strong> Appointment records use (DoctorID, PatientID, ApptDate) as the key.</p>
+            <div class="schema">
+              APPOINTMENT(<span class="pk">DoctorID</span>, <span class="pk">PatientID</span>, <span class="pk">ApptDate</span>, DoctorSpecialty, PatientPhone, Fee)
+            </div>
+            <p><strong>FDs:</strong></p>
+            <div class="fd-list">
+              <span class="fd">DoctorID &rarr; DoctorSpecialty</span>
+              <span class="fd">PatientID &rarr; PatientPhone</span>
+              <span class="fd">{DoctorID, PatientID, ApptDate} &rarr; Fee</span>
+            </div>
+            <p><strong>Problem:</strong> Specialty depends on DoctorID alone; phone depends on PatientID alone. Both are partial dependencies on a 3-attribute key.</p>
+            <p><strong>2NF solution:</strong></p>
+            <div class="schema">
+              DOCTOR(<span class="pk">DoctorID</span>, DoctorSpecialty)<br>
+              PATIENT(<span class="pk">PatientID</span>, PatientPhone)<br>
+              APPOINTMENT(<span class="pk">DoctorID</span>, <span class="pk">PatientID</span>, <span class="pk">ApptDate</span>, Fee)
+            </div>
+          </div>
+        </div>
+
+        <h3>15.3 3NF in the Real World</h3>
+
+        <div class="example">
+          <div class="example-header">Example A — Employee &rarr; Department &rarr; Location</div>
+          <div class="example-body">
+            <p><strong>Context:</strong> Classic HR table.</p>
+            <div class="schema">
+              EMPLOYEE(<span class="pk">EmpID</span>, EmpName, DeptID, DeptName, DeptLocation)
+            </div>
+            <p><strong>FDs:</strong> <span class="fd">EmpID &rarr; DeptID</span> <span class="fd">DeptID &rarr; DeptName, DeptLocation</span></p>
+            <p><strong>Problem:</strong> Department name and location are stored once per employee. Renaming a department means updating hundreds of rows. This is a <span class="bad">transitive dependency</span>: EmpID &rarr; DeptID &rarr; DeptName.</p>
+            <p><strong>3NF solution:</strong></p>
+            <div class="schema">
+              EMPLOYEE(<span class="pk">EmpID</span>, EmpName, DeptID)<br>
+              DEPARTMENT(<span class="pk">DeptID</span>, DeptName, DeptLocation)
+            </div>
+          </div>
+        </div>
+
+        <div class="example">
+          <div class="example-header">Example B — Online Order &rarr; Customer &rarr; City/Pincode</div>
+          <div class="example-body">
+            <p><strong>Context:</strong> Orders store the customer's address details inline.</p>
+            <div class="schema">
+              ORDERS(<span class="pk">OrderID</span>, OrderDate, CustomerID, CustomerName, CustomerCity, CustomerPincode)
+            </div>
+            <p><strong>FDs:</strong> <span class="fd">OrderID &rarr; CustomerID</span> <span class="fd">CustomerID &rarr; CustomerName, CustomerCity, CustomerPincode</span></p>
+            <p><strong>Problem:</strong> If a customer moves, every historical order row must change (and might be updated inconsistently). Customer data is transitively dependent on OrderID through CustomerID.</p>
+            <p><strong>3NF solution:</strong></p>
+            <div class="schema">
+              CUSTOMER(<span class="pk">CustomerID</span>, CustomerName, CustomerCity, CustomerPincode)<br>
+              ORDERS(<span class="pk">OrderID</span>, OrderDate, CustomerID)
+            </div>
+            <p class="small">(If pincode determines city, a further BCNF split may be needed: <code>PINCODE(Zip, City)</code>.)</p>
+          </div>
+        </div>
+
+        <div class="example">
+          <div class="example-header">Example C — Product &rarr; Category &rarr; Tax Rate</div>
+          <div class="example-body">
+            <p><strong>Context:</strong> An inventory table stores category details with each product.</p>
+            <div class="schema">
+              PRODUCT(<span class="pk">ProductID</span>, ProductName, CategoryID, CategoryName, TaxRate)
+            </div>
+            <p><strong>FDs:</strong> <span class="fd">ProductID &rarr; CategoryID</span> <span class="fd">CategoryID &rarr; CategoryName, TaxRate</span></p>
+            <p><strong>Problem:</strong> When the government changes the tax rate for a category, you must update every product row in that category. A missed row means two different tax rates for the same category.</p>
+            <p><strong>3NF solution:</strong></p>
+            <div class="schema">
+              CATEGORY(<span class="pk">CategoryID</span>, CategoryName, TaxRate)<br>
+              PRODUCT(<span class="pk">ProductID</span>, ProductName, CategoryID)
+            </div>
+          </div>
+        </div>
+
+        <div class="example">
+          <div class="example-header">Example D — Invoice &rarr; Customer &rarr; Customer Type &rarr; Discount</div>
+          <div class="example-body">
+            <p><strong>Context:</strong> A billing system stores everything on the invoice.</p>
+            <div class="schema">
+              INVOICE(<span class="pk">InvoiceID</span>, InvoiceDate, CustomerID, CustomerType, DiscountPct)
+            </div>
+            <p><strong>FDs:</strong></p>
+            <div class="fd-list">
+              <span class="fd">InvoiceID &rarr; CustomerID</span>
+              <span class="fd">CustomerID &rarr; CustomerType</span>
+              <span class="fd">CustomerType &rarr; DiscountPct</span>
+            </div>
+            <p><strong>Problem:</strong> Two chained transitive dependencies: InvoiceID &rarr; CustomerID &rarr; CustomerType &rarr; DiscountPct. Discount is copied onto every invoice, so a policy change is error-prone.</p>
+            <p><strong>3NF solution:</strong></p>
+            <div class="schema">
+              CUSTOMER_TYPE(<span class="pk">CustomerType</span>, DiscountPct)<br>
+              CUSTOMER(<span class="pk">CustomerID</span>, CustomerType)<br>
+              INVOICE(<span class="pk">InvoiceID</span>, InvoiceDate, CustomerID)
+            </div>
+          </div>
+        </div>
+
+        <div class="example">
+          <div class="example-header">Example E — Payroll &rarr; Salary Grade &rarr; Base Salary</div>
+          <div class="example-body">
+            <p><strong>Context:</strong> An HR system stores grade details with each employee.</p>
+            <div class="schema">
+              EMPLOYEE(<span class="pk">EmpID</span>, EmpName, GradeID, GradeName, BaseSalary)
+            </div>
+            <p><strong>FDs:</strong> <span class="fd">EmpID &rarr; GradeID</span> <span class="fd">GradeID &rarr; GradeName, BaseSalary</span></p>
+            <p><strong>Problem:</strong> Base salary repeats for every employee in a grade. A raise in the grade must be applied everywhere.</p>
+            <p><strong>3NF solution:</strong></p>
+            <div class="schema">
+              SALARY_GRADE(<span class="pk">GradeID</span>, GradeName, BaseSalary)<br>
+              EMPLOYEE(<span class="pk">EmpID</span>, EmpName, GradeID)
+            </div>
+          </div>
+        </div>
+
+        <h3>15.4 BCNF in the Real World</h3>
+
+        <div class="example">
+          <div class="example-header">Example A — University Teaching (the classic)</div>
+          <div class="example-body">
+            <p><strong>Context:</strong> Students take courses taught by instructors. Assume each instructor teaches exactly one course.</p>
+            <div class="schema">
+              TEACHING(<span class="pk">Student</span>, <span class="pk">Course</span>, Instructor)
+            </div>
+            <p><strong>FDs:</strong> <span class="fd">{Student, Course} &rarr; Instructor</span> <span class="fd">Instructor &rarr; Course</span></p>
+            <p><strong>Keys:</strong> {Student, Course} and {Student, Instructor}. Every attribute is prime.</p>
+            <p><strong>Status:</strong> <span class="good">3NF</span> (Instructor &rarr; Course has a prime RHS) but <span class="bad">not BCNF</span> (Instructor is not a super key).</p>
+            <p><strong>BCNF solution:</strong></p>
+            <div class="schema">
+              INSTRUCTOR_COURSE(<span class="pk">Instructor</span>, Course)<br>
+              STUDENT_INSTRUCTOR(<span class="pk">Student</span>, <span class="pk">Instructor</span>)
+            </div>
+            <p class="small">Trade-off: the FD {Student, Course} &rarr; Instructor is no longer preserved directly.</p>
+          </div>
+        </div>
+
+        <div class="example">
+          <div class="example-header">Example B — Bank Customers (banker determines branch)</div>
+          <div class="example-body">
+            <p><strong>Context:</strong> A customer is served by a banker, and each banker works at one branch.</p>
+            <div class="schema">
+              BANK(<span class="pk">Customer</span>, <span class="pk">Banker</span>, Branch)
+            </div>
+            <p><strong>FDs:</strong> <span class="fd">{Customer, Banker} &rarr; Branch</span> <span class="fd">Banker &rarr; Branch</span></p>
+            <p><strong>Keys:</strong> {Customer, Banker} and {Customer, Branch}.</p>
+            <p><strong>Status:</strong> 3NF (Branch is prime), but not BCNF (Banker is not a super key).</p>
+            <p><strong>BCNF solution:</strong></p>
+            <div class="schema">
+              BANKER_BRANCH(<span class="pk">Banker</span>, Branch)<br>
+              CUSTOMER_BANKER(<span class="pk">Customer</span>, <span class="pk">Banker</span>)
+            </div>
+          </div>
+        </div>
+
+        <div class="example">
+          <div class="example-header">Example C — Addresses (zip code determines city)</div>
+          <div class="example-body">
+            <p><strong>Context:</strong> An address directory stores city, street, and zip.</p>
+            <div class="schema">
+              ADDRESS(<span class="pk">City</span>, <span class="pk">Street</span>, Zip)
+            </div>
+            <p><strong>FDs:</strong> <span class="fd">Zip &rarr; City</span> <span class="fd">{City, Street} &rarr; Zip</span></p>
+            <p><strong>Keys:</strong> {City, Street} and {Zip, Street}.</p>
+            <p><strong>Status:</strong> 3NF (City is prime), not BCNF (Zip is not a super key).</p>
+            <p><strong>BCNF solution:</strong></p>
+            <div class="schema">
+              ZIP_CITY(<span class="pk">Zip</span>, City)<br>
+              STREET_ZIP(<span class="pk">Street</span>, <span class="pk">Zip</span>)
+            </div>
+          </div>
+        </div>
+
+        <div class="example">
+          <div class="example-header">Example D — Exam Invigilation (examiner determines subject)</div>
+          <div class="example-body">
+            <p><strong>Context:</strong> A student appears for a subject, and each subject is examined by exactly one examiner.</p>
+            <div class="schema">
+              EXAM(<span class="pk">StudentID</span>, <span class="pk">Subject</span>, Examiner)
+            </div>
+            <p><strong>FDs:</strong> <span class="fd">{StudentID, Subject} &rarr; Examiner</span> <span class="fd">Examiner &rarr; Subject</span></p>
+            <p><strong>Keys:</strong> {StudentID, Subject} and {StudentID, Examiner}.</p>
+            <p><strong>Status:</strong> 3NF but not BCNF.</p>
+            <p><strong>BCNF solution:</strong></p>
+            <div class="schema">
+              EXAMINER_SUBJECT(<span class="pk">Examiner</span>, Subject)<br>
+              STUDENT_EXAMINER(<span class="pk">StudentID</span>, <span class="pk">Examiner</span>)
+            </div>
+          </div>
+        </div>
+
+        <h3>15.5 4NF in the Real World</h3>
+
+        <div class="example">
+          <div class="example-header">Example A — Employee Skills and Languages (independent multi-valued facts)</div>
+          <div class="example-body">
+            <p><strong>Context:</strong> An employee knows several skills and speaks several languages. The two lists are independent.</p>
+            <div class="schema">
+              EMPLOYEE(EmpID, Skill, Language)
+            </div>
+            <p><strong>MVDs:</strong> <span class="fd">EmpID -&gt;&gt; Skill</span> <span class="fd">EmpID -&gt;&gt; Language</span></p>
+            <p><strong>Problem:</strong> If Meera has 3 skills and 2 languages, the table stores 3 × 2 = 6 rows. Adding one skill requires adding a row for every language. This is redundancy not caused by FDs, so BCNF does not remove it.</p>
+            <p><strong>4NF solution:</strong></p>
+            <div class="schema">
+              EMPLOYEE_SKILL(<span class="pk">EmpID</span>, <span class="pk">Skill</span>)<br>
+              EMPLOYEE_LANGUAGE(<span class="pk">EmpID</span>, <span class="pk">Language</span>)
+            </div>
+          </div>
+        </div>
+
+        <div class="example">
+          <div class="example-header">Example B — Restaurant Menu: delivery zones and promotions</div>
+          <div class="example-body">
+            <p><strong>Context:</strong> A dish is delivered to several zones and runs several promotions, independently.</p>
+            <div class="schema">
+              MENU(MenuItem, DeliveryZone, Promotion)
+            </div>
+            <p><strong>MVDs:</strong> <span class="fd">MenuItem -&gt;&gt; DeliveryZone</span> <span class="fd">MenuItem -&gt;&gt; Promotion</span></p>
+            <p><strong>Problem:</strong> Every zone is paired with every promotion, producing meaningless combinations and duplicated data.</p>
+            <p><strong>4NF solution:</strong></p>
+            <div class="schema">
+              MENU_ZONE(<span class="pk">MenuItem</span>, <span class="pk">DeliveryZone</span>)<br>
+              MENU_PROMO(<span class="pk">MenuItem</span>, <span class="pk">Promotion</span>)
+            </div>
+          </div>
+        </div>
+
+        <div class="example">
+          <div class="example-header">Example C — Product Colours and Sizes</div>
+          <div class="example-body">
+            <p><strong>Context:</strong> A t-shirt is available in several colours and several sizes, independently.</p>
+            <div class="schema">
+              TSHIRT(ProductID, Colour, Size)
+            </div>
+            <p><strong>Problem:</strong> 4 colours × 5 sizes = 20 rows per product, even though colour and size have nothing to do with each other.</p>
+            <p><strong>4NF solution:</strong></p>
+            <div class="schema">
+              TSHIRT_COLOUR(<span class="pk">ProductID</span>, <span class="pk">Colour</span>)<br>
+              TSHIRT_SIZE(<span class="pk">ProductID</span>, <span class="pk">Size</span>)
+            </div>
+            <p class="small">If a specific combination is out of stock, track that separately in an inventory table rather than storing every combination.</p>
+          </div>
+        </div>
+
+        <div class="example">
+          <div class="example-header">Example D — Customer Contact Details</div>
+          <div class="example-body">
+            <p><strong>Context:</strong> A CRM stores multiple phone numbers and multiple emails for each customer in one table.</p>
+            <div class="schema">
+              CUSTOMER_CONTACT(CustomerID, Phone, Email)
+            </div>
+            <p><strong>Problem:</strong> Two independent multi-valued facts. Three phones and two emails produce six rows.</p>
+            <p><strong>4NF solution:</strong></p>
+            <div class="schema">
+              CUSTOMER_PHONE(<span class="pk">CustomerID</span>, <span class="pk">Phone</span>)<br>
+              CUSTOMER_EMAIL(<span class="pk">CustomerID</span>, <span class="pk">Email</span>)
+            </div>
+          </div>
+        </div>
+
+        <h3>15.6 5NF in the Real World</h3>
+
+        <div class="example">
+          <div class="example-header">Example A — Supplier &ndash; Part &ndash; Project (the classic ternary case)</div>
+          <div class="example-body">
+            <p><strong>Context:</strong> A supplier supplies a part to a project. The business rule is: a row (S, P, J) exists <em>only if</em> the supplier supplies that part, the part is used by that project, and the supplier works with that project.</p>
+            <div class="schema">
+              SUPPLY(<span class="pk">Supplier</span>, <span class="pk">Part</span>, <span class="pk">Project</span>)
+            </div>
+            <p><strong>Join dependency:</strong> <span class="fd">SUPPLY = SP &#8904; PJ &#8904; SJ</span> where SP(Supplier, Part), PJ(Part, Project), SJ(Supplier, Project).</p>
+            <p><strong>Problem:</strong> The ternary table can store redundant rows that are implied by the three pairwise facts. It is in 4NF (no MVDs) but not 5NF.</p>
+            <p><strong>5NF solution (in this specific business rule):</strong></p>
+            <div class="schema">
+              SP(<span class="pk">Supplier</span>, <span class="pk">Part</span>)<br>
+              PJ(<span class="pk">Part</span>, <span class="pk">Project</span>)<br>
+              SJ(<span class="pk">Supplier</span>, <span class="pk">Project</span>)
+            </div>
+            <p class="small">Important: only decompose if the business rule guarantees the join dependency. Otherwise the ternary table is correct and already in 5NF.</p>
+          </div>
+        </div>
+
+        <div class="example">
+          <div class="example-header">Example B — Travel Package Booking</div>
+          <div class="example-body">
+            <p><strong>Context:</strong> A travel agency records which hotels, flights, and activities are sold together in a package. If the rule is that any hotel, flight, and activity that are pairwise compatible can be combined, the ternary table has a join dependency.</p>
+            <div class="schema">
+              PACKAGE(Hotel, Flight, Activity)
+            </div>
+            <p><strong>If</strong> PACKAGE = HF &#8904; HA &#8904; FA (all pairwise combos are valid), then storing the ternary rows duplicates information. Decompose into <code>HOTEL_FLIGHT(Hotel, Flight)</code>, <code>HOTEL_ACTIVITY(Hotel, Activity)</code>, <code>FLIGHT_ACTIVITY(Flight, Activity)</code>.</p>
+            <p><strong>If not</strong> (only specific triples are sold), keep the ternary table. It is already in 5NF.</p>
+          </div>
+        </div>
+
+        <div class="callout exam">
+          <strong>Exam reality check:</strong> Most exams ask 1NF–BCNF. For 4NF/5NF, be ready to define the concept, give one classic example (skills/languages for 4NF; supplier-part-project for 5NF), and state that 5NF is about join dependencies.
+        </div>
+      </section>
+
+      <!-- 16. PRACTICE -->
+      <section class="card" id="practice">
+        <h2>16. Practice Questions (Test Yourself)</h2>
+        <p>Try these before opening the answers. They cover the most common exam patterns.</p>
+
+        <div class="qa">
+          <div class="qa-q">Q1. Define 1NF, 2NF, 3NF, and BCNF.</div>
+          <details>
+            <summary>Show answer</summary>
+            <div class="details-body">
+              <ul>
+                <li><strong>1NF:</strong> A relation is in 1NF if every attribute value is atomic (single-valued) and there are no repeating groups.</li>
+                <li><strong>2NF:</strong> A relation is in 2NF if it is in 1NF and every non-prime attribute is fully functionally dependent on every candidate key (no partial dependency).</li>
+                <li><strong>3NF:</strong> A relation is in 3NF if it is in 2NF and no non-prime attribute is transitively dependent on any candidate key. Equivalently, for every non-trivial FD X&rarr;A, X is a super key or A is a prime attribute.</li>
+                <li><strong>BCNF:</strong> A relation is in BCNF if for every non-trivial functional dependency X&rarr;Y, X is a super key.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="qa">
+          <div class="qa-q">Q2. Relation R(P,Q,R,S) has FDs: P&rarr;Q, Q&rarr;R, R&rarr;S. Find the candidate key and the highest normal form.</div>
+          <details>
+            <summary>Show answer</summary>
+            <div class="details-body">
+              <p>P never appears on the right side. P<sup>+</sup> = {P,Q,R,S}. Candidate key = {P}.</p>
+              <p>1NF: yes. 2NF: single-attribute key, yes. 3NF: Q&rarr;R violates 3NF because Q is not a super key and R is non-prime (also R&rarr;S violates). So highest is <strong>2NF</strong>.</p>
+              <p>3NF decomposition: R1(P,Q), R2(Q,R), R3(R,S).</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="qa">
+          <div class="qa-q">Q3. Why can a relation be in 3NF but not in BCNF? Give an example.</div>
+          <details>
+            <summary>Show answer</summary>
+            <div class="details-body">
+              <p>Because 3NF allows a non-trivial FD X&rarr;A when A is a prime attribute, even if X is not a super key. BCNF does not allow this exception.</p>
+              <p>Example: R(Student, Course, Instructor), FDs: {Student,Course}&rarr;Instructor and Instructor&rarr;Course. Candidate keys are {Student,Course} and {Student,Instructor}, so Course is prime. The FD Instructor&rarr;Course satisfies 3NF (Course is prime) but violates BCNF (Instructor is not a super key).</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="qa">
+          <div class="qa-q">Q4. A table has columns (EmpID, EmpName, ProjectID, ProjectName, Hours). Each employee can work on many projects and each project can have many employees. EmpID determines EmpName; ProjectID determines ProjectName; EmpID+ProjectID determines Hours. Normalize to 3NF.</div>
+          <details>
+            <summary>Show answer</summary>
+            <div class="details-body">
+              <p>Key: {EmpID, ProjectID}. Partial dependencies: EmpID&rarr;EmpName, ProjectID&rarr;ProjectName.</p>
+              <p>2NF/3NF result:</p>
+              <div class="schema">
+                EMPLOYEE(<span class="pk">EmpID</span>, EmpName)<br>
+                PROJECT(<span class="pk">ProjectID</span>, ProjectName)<br>
+                ASSIGNMENT(<span class="pk">EmpID</span>, <span class="pk">ProjectID</span>, Hours)
+              </div>
+              <p>No transitive dependencies remain. This is in 3NF/BCNF.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="qa">
+          <div class="qa-q">Q5. What is a lossless join decomposition? How do you test it for two relations?</div>
+          <details>
+            <summary>Show answer</summary>
+            <div class="details-body">
+              <p>A decomposition of R into R1 and R2 is <strong>lossless</strong> if joining R1 and R2 on their common attributes produces exactly the original relation R (no spurious tuples, no loss).</p>
+              <p><strong>Test:</strong> The decomposition is lossless if (R1 &#8745; R2) is a super key of R1 or a super key of R2 (and the union covers R).</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="qa">
+          <div class="qa-q">Q6. Relation R(A,B,C,D,E) has FDs: A&rarr;BC, CD&rarr;E, B&rarr;D, E&rarr;A. List candidate keys.</div>
+          <details>
+            <summary>Show answer</summary>
+            <div class="details-body">
+              <p>Check closures:</p>
+              <ul>
+                <li>A<sup>+</sup> = {A,B,C,D,E} (A&rarr;BC gives B,C; B&rarr;D gives D; CD&rarr;E gives E). <span class="good">A is a key.</span></li>
+                <li>E<sup>+</sup> = {E,A,B,C,D} (E&rarr;A then same as A). <span class="good">E is a key.</span></li>
+                <li>CD<sup>+</sup> = {C,D,E,A,B}. <span class="good">CD is a key.</span></li>
+                <li>BC<sup>+</sup> = {B,C,D,E,A} (B&rarr;D, then CD&rarr;E, then E&rarr;A). <span class="good">BC is a key.</span></li>
+                <li>B alone: {B,D} no. C alone: {C} no. D alone: {D} no.</li>
+              </ul>
+              <p><strong>Candidate keys:</strong> {A}, {E}, {B,C}, {C,D}. Prime attributes: A,B,C,D,E.</p>
+              <p><em>Note: Since every attribute is prime, R is in 3NF. But check BCNF against FDs like B&rarr;D (B is not a super key) — so not BCNF.</em></p>
+            </div>
+          </details>
+        </div>
+
+        <div class="qa">
+          <div class="qa-q">Q7. When is a table automatically in 2NF?</div>
+          <details>
+            <summary>Show answer</summary>
+            <div class="details-body">
+              <p>A table is automatically in 2NF when it is in 1NF and its candidate key is a single attribute (not composite), because a partial dependency requires a composite key. It is also trivially in 2NF if there are no non-prime attributes.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="qa">
+          <div class="qa-q">Q8. Decompose R(Doctor, Patient, Date, Diagnosis, Treatment, Cost) where: {Doctor, Patient, Date} &rarr; Diagnosis, Treatment, Cost; Treatment &rarr; Cost. Find the normal form and normalize to 3NF.</div>
+          <details>
+            <summary>Show answer</summary>
+            <div class="details-body">
+              <p>Candidate key: {Doctor, Patient, Date}. All others non-prime.</p>
+              <p>1NF: OK. 2NF: key is composite but no FD has a part of the key on the left determining a non-prime (Treatment and Cost depend on Treatment, not on part of key). So 2NF holds.</p>
+              <p>3NF: Treatment &rarr; Cost violates 3NF (Treatment is not a super key, Cost is non-prime). This is a transitive dependency: {Doctor,Patient,Date} &rarr; Treatment &rarr; Cost.</p>
+              <p><strong>3NF decomposition:</strong></p>
+              <div class="schema">
+                TREATMENT_COST(<span class="pk">Treatment</span>, Cost)<br>
+                VISIT(<span class="pk">Doctor</span>, <span class="pk">Patient</span>, <span class="pk">Date</span>, Diagnosis, Treatment)
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <footer>
+        <p><strong>DBMS Normal Forms &amp; Normalization — Exam Master Guide</strong></p>
+        <p>Built for quick understanding and exam preparation. Review the cheat sheet before your exam, and practice the worked problems until the steps feel automatic.</p>
+        <a class="top-link" href="#top">&uarr; Back to top</a>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

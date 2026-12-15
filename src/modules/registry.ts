@@ -85,6 +85,15 @@ export const modules: AppModule[] = [
     path: '/mindmaps',
   },
   {
+    id: 'dbms-normalization',
+    title: 'DBMS Normalization',
+    category: 'Study',
+    tagline: '1NF to 5NF master guide — keys, FDs, worked exam problems, real-world example gallery',
+    glyph: '🗃️',
+    kind: 'static',
+    path: '/dbms-normalization/index.html',
+  },
+  {
     id: 'revision',
     title: 'Quick Revision',
     category: 'Study',

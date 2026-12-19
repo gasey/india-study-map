@@ -1,7 +1,19 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-08-11T06:14:54.740Z",
+  "updatedAt": "2026-12-19T05:35:46.881Z",
   "days": [
+    {
+      "date": "2026-12-19",
+      "title": "National & International — 2026-12-19",
+      "mcqCount": 15,
+      "topics": [
+        "International Relations",
+        "Internal Security",
+        "Maritime Security",
+        "Economy and Trade",
+        "Governance and Polity"
+      ]
+    },
     {
       "date": "2026-08-11",
       "title": "National & International — 2026-08-11",

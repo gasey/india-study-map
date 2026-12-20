@@ -1,9 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import * as api from '@/lib/mpscApi';
+import { modules } from '@/modules/registry';
 import type { StaticSet, StaticSetGroup } from '@/lib/mpscApi';
 import { SetCard } from '@/modules/library/SetCard';
-import { SkeletonCards } from '@/components/states/Skeleton';
 import { EmptyState } from '@/components/states/StateMessage';
 
 // ============================================
@@ -34,19 +33,29 @@ function sortSets(sets: StaticSet[], sort: Sort): StaticSet[] {
   const copy = [...sets];
   if (sort === 'az') return copy.sort((a, b) => a.title.localeCompare(b.title));
   if (sort === 'most') return copy.sort((a, b) => (b.nItems ?? -1) - (a.nItems ?? -1));
-  return copy.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+  return copy.sort((a, b) => 0);
 }
 
 export function LibraryLandingPage() {
   const navigate = useNavigate();
-  const [sets, setSets] = useState<StaticSet[] | null>(null);
   const [sort, setSort] = useState<Sort>('newest');
+  // Built from the local registry — no API dependency.
+  const sets = useMemo<StaticSet[]>(() => modules
+    .filter((m) => m.kind === 'static' && !m.comingSoon && !m.adminOnly)
+    .map((m, i) => ({
+      id: i,
+      title: m.title,
+      group: m.subgroup === 'Labs' ? 'lab' : m.subgroup === 'Quick practice (one-offs)' ? 'quick_practice' : 'exam_guide',
+      route: `/embed/${m.id}`,
+      nItems: null,
+      unit: '',
+      blurb: m.tagline,
+      isPublished: true,
+      createdAt: '',
+      updatedAt: null,
+    } as StaticSet)), []);
 
-  useEffect(() => {
-    api.getStaticSets().then((r) => setSets(r.sets)).catch(() => setSets([]));
-  }, []);
-
-  const totalQuestions = sets?.reduce((sum, s) => sum + (s.nItems ?? 0), 0) ?? 0;
+  const totalQuestions = sets.reduce((sum, s) => sum + (s.nItems ?? 0), 0);
 
   return (
     <div className="h-full overflow-y-auto scroll-panel">
@@ -73,16 +82,15 @@ export function LibraryLandingPage() {
           </span>
         </div>
 
-        {sets === null && <SkeletonCards count={6} />}
-
-        {sets !== null && sets.length === 0 && (
+        
+        {sets.length === 0 && (
           <EmptyState
             heading="No sets yet"
             body="Premade sets are authored and uploaded, then published from the admin console. None are live right now."
           />
         )}
 
-        {sets !== null && sets.length > 0 && (
+        {sets.length > 0 && (
           <div className="flex items-center gap-3 flex-wrap">
             <span className="text-xs font-mono" style={{ color: 'var(--text-secondary)' }}>
               {sets.length} set{sets.length === 1 ? '' : 's'}
@@ -99,7 +107,7 @@ export function LibraryLandingPage() {
           </div>
         )}
 
-        {sets !== null && GROUPS.map((group) => {
+        {GROUPS.map((group) => {
           const groupSets = sortSets(sets.filter((s) => s.group === group.key), sort);
           if (groupSets.length === 0) return null;
           return (

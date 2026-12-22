@@ -96,8 +96,9 @@ export const COMPILED_IT_EXAMS: CompiledExam[] = [
     glyph: '💻',
     badge: 'MPSC · 2026 ICT',
     summary:
-      '2026 ICT syllabus trainer covering all 5 papers with study guide, past papers, essays, calc lab, repeats, and timed mocks.',
-    highlights: ['2026 ICT syllabus · 5 papers', 'Study guide & past papers', 'Essays, Calc Lab & Mocks'],
+      '2026 ICT syllabus trainer covering all 5 papers with study guide, past papers, essays, calc lab, repeats, timed mocks, plus comprehensive Sanfoundry MCQ banks (20,009 technical / 27,682 all-papers), a 540-question Fast Sprint, and attempt tracking.',
+    highlights: ['2026 ICT syllabus · 5 papers', '20,009 Sanfoundry Technical MCQs', '540-MCQ Fast Sprint module', 'Attempted / unattempted tracking & reset'],
+    questionCount: 27682,
     views: [
       {
         id: 'main',
@@ -106,6 +107,30 @@ export const COMPILED_IT_EXAMS: CompiledExam[] = [
         path: '/mpsc-informatics-officer/index.html',
         description: '2026 ICT syllabus · 5 papers, study guide, past papers, essays, calc lab and MCQ drills',
         meta: '5 papers · Full trainer',
+      },
+      {
+        id: 'sf-technical',
+        label: 'Sanfoundry Technical Bank (Papers I–III)',
+        shortLabel: 'SF Technical',
+        path: '/sanfoundry-informatics-officer-technical-mcq-test.html',
+        description: '20,009 verified MCQs across all 12 technical units · attempted / unattempted / wrong filters, bookmarks, progress export & reset',
+        meta: '20,009 MCQs · 12 units',
+      },
+      {
+        id: 'sf-fast',
+        label: 'Sanfoundry Fast Sprint (Technical)',
+        shortLabel: 'SF Fast',
+        path: '/sanfoundry-informatics-officer-fast-mcq-test.html',
+        description: '540 high-yield MCQs across all 12 technical units · 10/25/50 timed sprints, instant explanations, wrong-only retry, attempt tracking & reset',
+        meta: '540 MCQs · fast sprints',
+      },
+      {
+        id: 'sf-full',
+        label: 'Sanfoundry Full Bank (All 5 Papers)',
+        shortLabel: 'SF All Papers',
+        path: '/sanfoundry-informatics-officer-mcq-test.html',
+        description: '27,682 verified MCQs across 23 units · paper / unit / source filters, attempt tracking, bookmarks & reset',
+        meta: '27,682 MCQs · 23 units',
       },
     ],
   },

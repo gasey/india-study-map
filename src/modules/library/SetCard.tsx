@@ -20,7 +20,10 @@ const GROUP_HUE: Record<StaticSet['group'], string> = {
 };
 
 function fmtAdded(iso: string): string {
-  return new Date(iso).toLocaleDateString(undefined, { month: 'short', year: 'numeric' }).toUpperCase();
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  return d.toLocaleDateString(undefined, { month: 'short', year: 'numeric' }).toUpperCase();
 }
 
 interface SetCardProps {
@@ -30,7 +33,7 @@ interface SetCardProps {
 
 export function SetCard({ set, onOpen }: SetCardProps) {
   const hue = GROUP_HUE[set.group];
-  const countText = set.nItems !== null ? `${set.nItems} ${set.unit}` : '—';
+  const countText = set.nItems !== null ? `${set.nItems.toLocaleString('en-IN')} ${set.unit}`.trim() : '—';
 
   return (
     <div

@@ -37,6 +37,10 @@ export interface AppModule {
   kind: 'route' | 'static';
   /** Route path ('/pyq') or static href ('/codex/index.html'). */
   path: string;
+  /** Optional question count shown on the /library card badge. */
+  questionCount?: number;
+  /** Optional ISO date shown on the /library card ("Dec 2026"). */
+  added?: string;
   /** Grey out + "soon" badge without removing from the menu. */
   comingSoon?: boolean;
   /** Hide from every module listing unless the viewer is privileged.
@@ -55,6 +59,40 @@ export const modules: AppModule[] = [
     glyph: '🧠',
     kind: 'static',
     path: '/sanfoundry-jso-mcq-test.html',
+    questionCount: 56949,
+  },
+  {
+    id: 'sanfoundry-io-technical',
+    title: 'Sanfoundry MCQs — IO Technical',
+    category: 'Study',
+    tagline: '20,009 verified MCQs · Technical Papers I–III, all 12 units — attempted / unattempted / wrong tracking, bookmarks, reset & export',
+    glyph: '💻',
+    kind: 'static',
+    path: '/sanfoundry-informatics-officer-technical-mcq-test.html',
+    questionCount: 20009,
+    added: '2026-12-22',
+  },
+  {
+    id: 'sanfoundry-io-fast',
+    title: 'Sanfoundry IO — Fast Sprint',
+    category: 'Study',
+    tagline: '540 high-yield verified MCQs · all 12 technical units — 10/25/50 timed sprints, instant answers, wrong-only retry & progress reset',
+    glyph: '⚡',
+    kind: 'static',
+    path: '/sanfoundry-informatics-officer-fast-mcq-test.html',
+    questionCount: 540,
+    added: '2026-12-22',
+  },
+  {
+    id: 'sanfoundry-io-full',
+    title: 'Sanfoundry MCQs — Informatics Officer',
+    category: 'Study',
+    tagline: '27,682 verified MCQs · 5 papers, 23 units — paper / unit / source filters, attempt tracking, bookmarks & reset',
+    glyph: '🧠',
+    kind: 'static',
+    path: '/sanfoundry-informatics-officer-mcq-test.html',
+    questionCount: 27682,
+    added: '2026-12-22',
   },
   // ---- Study ----
   {

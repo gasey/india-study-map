@@ -47,11 +47,11 @@ export function LibraryLandingPage() {
       title: m.title,
       group: m.subgroup === 'Labs' ? 'lab' : m.subgroup === 'Quick practice (one-offs)' ? 'quick_practice' : 'exam_guide',
       route: `/embed/${m.id}`,
-      nItems: null,
-      unit: '',
+      nItems: m.questionCount ?? null,
+      unit: m.questionCount ? 'MCQs' : '',
       blurb: m.tagline,
       isPublished: true,
-      createdAt: '',
+      createdAt: m.added ?? '',
       updatedAt: null,
     } as StaticSet)), []);
 

@@ -29,6 +29,7 @@ ROOT = Path(__file__).resolve().parents[2]
 JSO_HTML = ROOT / "public" / "sanfoundry-jso-mcq-test.html"
 OUT_HTML = ROOT / "public" / "sanfoundry-informatics-officer-mcq-test.html"
 PROVIDED_JSON = Path("/tmp/opencode/sf-jso-raw.json")
+RESTORE_PATH = ROOT / "tools" / "informatics-officer-build" / "sanfoundry-restored-context.json.gz"
 
 PAPERS = [
     ("GE", "General English (100 marks)"),
@@ -209,6 +210,28 @@ def merge_extras(raw: dict, extras: list[dict]) -> tuple[int, int]:
     return added, skipped
 
 
+def load_restored(paths: list[str]) -> dict:
+    """Load verified figure/code context recovered from archived Sanfoundry pages."""
+    out: dict = {}
+    for p in paths:
+        path = Path(p)
+        if not path.exists():
+            continue
+        if path.suffix == ".gz":
+            data = json.loads(gzip.decompress(path.read_bytes()).decode("utf8"))
+        else:
+            data = json.loads(path.read_text(encoding="utf8"))
+        for k, v in data.items():
+            if isinstance(v, dict) and (v.get("code") or v.get("imgs")):
+                # Normalize key through qkey so whitespace/case differences never miss
+                try:
+                    q, opts = json.loads(k)
+                    out[qkey(q, opts)] = v
+                except Exception:
+                    pass
+    return out
+
+
 def map_unit(cat: str, topic: str, url: str, title: str) -> str | None:
     """Map one verified Sanfoundry page/question to an IO syllabus unit."""
     u = url.lower()
@@ -301,9 +324,11 @@ def map_unit(cat: str, topic: str, url: str, title: str) -> str | None:
     return None
 
 
-def build_rows(raw: dict, papers: set[str] | None = None) -> tuple[dict, Counter]:
+def build_rows(raw: dict, papers: set[str] | None = None,
+               restored: dict | None = None) -> tuple[dict, Counter]:
     S = raw["s"]
     Q = raw["q"]
+    restored = restored or {}
     out_strings: list[str] = []
     index: dict[str, int] = {}
     counts: Counter = Counter()
@@ -323,12 +348,23 @@ def build_rows(raw: dict, papers: set[str] | None = None) -> tuple[dict, Counter
         p, n = unit_key.split("-")
         if papers is not None and p not in papers:
             continue
+        rest = restored.get(qkey(r[0], r[1]))
+        code = str(rest.get("code") or "") if rest else ""
+        img_ids = [sid(u) for u in (rest.get("imgs") or [])] if rest else []
         missing = 1 if is_missing_context(r[0], r[1]) else 0
+        if missing and (code or img_ids):
+            # Only clear the flag when the restored item actually resolves the
+            # specific figure/code reason it was flagged for.
+            fig_missing = bool(FIG_REF.search(r[0]) and FIG_VISUAL.search(r[0]) and not FIG_TEXT_OK.search(r[0]))
+            code_missing = bool(CODE_REF.search(r[0]) and not CODE_PRESENT.search(r[0] + " " + " ".join(r[1])))
+            if (not fig_missing or img_ids) and (not code_missing or code):
+                missing = 0
+                counts["__restored__"] += 1
         rows.append([
             r[0], r[1], r[2], r[3],
             sid(UNIT_LABEL[(p, n)]), sid(topic),
             sid(url), sid(title), sid(cat),
-            missing,
+            missing, code, img_ids,
         ])
         counts[unit_key] += 1
         if missing:
@@ -366,6 +402,7 @@ def make_coverage_html(total: int, counts: Counter, papers: set[str] | None = No
         if gap_labels else "All syllabus units have at least 30 mapped Sanfoundry MCQs."
     )
     missing_n = counts.pop("__missing__", 0)
+    restored_n = counts.pop("__restored__", 0)
     provenance = (
         f"Built from the <b>{base_total:,} verified Sanfoundry MCQs</b> already scraped in the JSO Cyber Forensic "
         f"corpus (5,410 source pages)"
@@ -374,7 +411,9 @@ def make_coverage_html(total: int, counts: Counter, papers: set[str] | None = No
         + f". <b>{total:,}</b> questions were searched and mapped to the Informatics Officer syllabus below; "
           "every card keeps its original Sanfoundry question, options, answer, explanation and source link. "
           "No questions were invented."
-        + (f" <b>{missing_n:,}</b> questions reference a figure/code block missing from the text-only scrape; they are marked <b>⚠ Missing context</b>, excluded from scoring, and link to the original Sanfoundry source."
+        + (f" <b>{restored_n:,}</b> figure/code-dependent questions were restored verbatim from archived Sanfoundry page snapshots (embedded figures and exact code snippets)."
+           if restored_n else "")
+        + (f" <b>{missing_n:,}</b> remaining questions reference a figure/code block still unavailable in text; they are marked <b>⚠ Missing context</b>, excluded from scoring, and link to the original Sanfoundry source."
            if missing_n else "")
     )
     return f"""
@@ -414,7 +453,7 @@ def make_js(jso_app_js: str, total: int, storage_key: str, progress_prefix: str)
     js = js.replace("56,949", f"{total:,}")
     js = js.replace("sanfoundry-jso-progress-", progress_prefix)
     js = js.replace('[q.question, q.category, q.topic, q.sourceTitle, q.answerDisplay, q.explanation, ...(q.options || [])]',
-                    '[q.question, q.category, q.topic, q.sourceTitle, q.sfCategory, q.answerDisplay, q.explanation, q.sourceUrl, ...(q.options || [])]')
+                    '[q.question, q.code || "", q.category, q.topic, q.sourceTitle, q.sfCategory, q.answerDisplay, q.explanation, q.sourceUrl, ...(q.options || [])]')
 
     # Missing figure/code context handling (text-only scrape; source link preserved).
     js = js.replace(
@@ -589,6 +628,20 @@ function isMissing(q) { return !!q.missing; }""",
     </div>""",
         1,
     )
+    # Render restored code blocks and embedded figure images in question cards
+    # (both Practice and List views call renderQuestionCard).
+    anchor = '  const options = q.options || [];\n  const missingNote ='
+    assert anchor in js, "renderQuestionCard options anchor not found"
+    js = js.replace(anchor,
+        '  const contextHtml = `${q.code ? `<pre class="qcode">${escapeHtml(q.code)}</pre>` : \'\'}`\n'
+        '    + `${(q.images && q.images.length) ? `<div class="qfigs">${q.images.map((src, k) => `<img class="qimg" src="${src}" alt="Question figure ${k + 1}" loading="lazy">`).join(\'\')}</div>` : \'\'}`;\n'
+        + anchor, 1)
+    q_anchor = '    <h2 class="question-text">${escapeHtml(q.question)}</h2>\n    ${optionsHtml}'
+    assert q_anchor in js, "renderQuestionCard question-text anchor not found"
+    js = js.replace(q_anchor,
+        '    <h2 class="question-text">${escapeHtml(q.question)}</h2>\n'
+        '    ${contextHtml}\n    ${optionsHtml}', 1)
+
     js = js.replace("All categories", "All units")
     js = js.replace("categories started", "units started")
     js = js.replace("Categories Overview", "Syllabus Units Overview")
@@ -719,6 +772,8 @@ def main() -> None:
                     help="build a Technical Papers I-III only standalone (excludes GE and GS)")
     ap.add_argument("--extra", nargs="*", default=[],
                     help="additional verified Sanfoundry scrape JSON / JSONL files to merge")
+    ap.add_argument("--restore", nargs="*", default=[str(RESTORE_PATH)] if RESTORE_PATH.exists() else [],
+                    help="restored figure/code context JSON extracted from archived Sanfoundry pages")
     args = ap.parse_args()
     technical = args.technical_only
     papers = {"TECH1", "TECH2", "TECH3"} if technical else None
@@ -764,6 +819,9 @@ def main() -> None:
 .cov-units li{display:flex;justify-content:space-between;gap:10px;padding:5px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:.8rem}
 .cov-units li.gap{background:var(--bad-bg);border-color:rgba(185,28,28,.25);color:var(--bad)}
 .cov-units li.thin{background:var(--amber-bg);border-color:rgba(217,119,6,.25)}
+pre.qcode{margin:0 0 12px;padding:12px 14px;background:#0f172a;color:#e2e8f0;border-radius:10px;font-family:var(--mono);font-size:.85rem;line-height:1.5;overflow-x:auto;white-space:pre;tab-size:4}
+.qfigs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}
+.qimg{max-width:100%;max-height:420px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:6px;object-fit:contain}
 @media (max-width:960px){.scope-controls{grid-template-columns:1fr 1fr}.cov-grid{grid-template-columns:1fr}}
 @media (max-width:600px){.scope-controls{grid-template-columns:1fr}}
 </style>""")
@@ -775,7 +833,10 @@ def main() -> None:
         extras = load_extras(args.extra)
         extra_added, extra_skipped = merge_extras(raw, extras)
         print(f"Merged {extra_added:,} new verified questions ({extra_skipped:,} duplicates skipped) from {len(args.extra)} extra file(s)")
-    out_raw, counts = build_rows(raw, papers)
+    restored = load_restored(args.restore)
+    if args.restore:
+        print(f"Loaded {len(restored):,} restored figure/code contexts from {len(args.restore)} file(s)")
+    out_raw, counts = build_rows(raw, papers, restored)
     total = len(out_raw["q"])
     blob = base64.b64encode(gzip.compress(json.dumps(out_raw, separators=(",", ":"), ensure_ascii=False).encode("utf8"), mtime=0)).decode("ascii")
 
@@ -856,6 +917,8 @@ const QUESTIONS = RAW.q.map((r, i) => ({{
   correctIndex: r[2],
   explanation: r[3],
   missing: r[9] === 1,
+  code: r[10] || '',
+  images: (r[11] || []).map(si => STR[si]),
   category: STR[r[4]],
   topic: STR[r[5]],
   sourceUrl: STR[r[6]],

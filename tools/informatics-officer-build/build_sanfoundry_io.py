@@ -112,6 +112,50 @@ EXTRA_CATEGORY = {
     "TECH3-3": "Artificial Intelligence & Machine Learning",
 }
 
+FIG_REF = re.compile(
+    r"(\b(shown below|given below|following figure|above figure|below figure|in the (given )?figure|the (given )?figure|"
+    r"venn diagram|shaded area|diagram below|diagram given|graph given|as shown in|figure shown|figure depicts)\b)",
+    re.I,
+)
+FIG_VISUAL = re.compile(
+    r"\b(figure|diagram|graph|venn|image|picture|chart|shaded|collinear|coinitial|vectors|triangle|circle|square|"
+    r"polygon|lattice|tree|edges|regions|areas|nodes|vertices|arrows|axes|line segment|cube|dice|box|shape)\b",
+    re.I,
+)
+FIG_TEXT_OK = re.compile(
+    r"(figure of speech|sentence|passage|paragraph|word|phrase|statement|table|code|program|query|function|relation|"
+    r"expression|set|text|letter|number|terms|case|scenario|rule|condition|data|list|options|format|nouns|adjective|"
+    r"verb|preposition|article|clause|syllable|rhyme|metaphor|simile)",
+    re.I,
+)
+CODE_REF = re.compile(
+    r"(\boutput of the following\b|\bwhat (will|would) be the output\b|\bwhat is the output\b|"
+    r"\bvalue of .{0,25} in (the )?following (python |c |java |perl |javascript )?(program|code|statement|expression)\b|"
+    r"\bfollowing code\b|\bcode snippet\b|"
+    r"\b(the )?following (python |c |c\+\+ |java |sql |perl |javascript |php |ruby |bash )?(program|code|code snippet)\b|"
+    r"\bcode (given|shown) below\b|\bprogram (given|shown) below\b|\bthis (program|code)\b|\bgiven program\b|"
+    r"\bfollowing python (statement|expression|function)\b)",
+    re.I,
+)
+CODE_PRESENT = re.compile(
+    r"(\bdef \b|\bint\s+\w|\bvoid\s+main|\bclass\s+\w|\bprintf\b|\bcout\b|\bfor\s*\(|\bif\s*\(|\bwhile\s*\(|"
+    r"#include|System\.out|\bprint\(|\bmain\s*\(|\breturn\b|\becho\b|\bscanf\b|\bcin\b|\bstruct\b|\bfloat\b|"
+    r"\bdouble\b|\bchar\b|\bpublic\b|\bstatic\b|\bSELECT\b|\bendl\b|\bsizeof\b|\bswitch\b|\bimport\b|"
+    r"\bfunct\d|\bfunc\w*\(|\bx\s*=|\by\s*=|\bprint\s*\(|\bprint\s+[\'\"]|\bset\b\s*\(|\blen\(|\brange\(|\binput\(|"
+    r"\bSUM\(|\bCOUNT\()",
+    re.I,
+)
+
+
+def is_missing_context(question: str, options: list[str]) -> bool:
+    """True when the stem refers to a figure/code block that is not present in text."""
+    full = question + " " + " ".join(options)
+    if FIG_REF.search(question) and FIG_VISUAL.search(question) and not FIG_TEXT_OK.search(question):
+        return True
+    if CODE_REF.search(question) and not CODE_PRESENT.search(full):
+        return True
+    return False
+
 
 def qkey(question: str, options: list[str]) -> tuple:
     norm = lambda s: re.sub(r"\s+", " ", str(s or "")).strip().lower()
@@ -279,12 +323,16 @@ def build_rows(raw: dict, papers: set[str] | None = None) -> tuple[dict, Counter
         p, n = unit_key.split("-")
         if papers is not None and p not in papers:
             continue
+        missing = 1 if is_missing_context(r[0], r[1]) else 0
         rows.append([
             r[0], r[1], r[2], r[3],
             sid(UNIT_LABEL[(p, n)]), sid(topic),
             sid(url), sid(title), sid(cat),
+            missing,
         ])
         counts[unit_key] += 1
+        if missing:
+            counts["__missing__"] += 1
 
     return {"s": out_strings, "q": rows}, counts
 
@@ -317,6 +365,7 @@ def make_coverage_html(total: int, counts: Counter, papers: set[str] | None = No
         ", ".join(gap_labels) + " have zero or thin (<30) Sanfoundry coverage in the merged corpus."
         if gap_labels else "All syllabus units have at least 30 mapped Sanfoundry MCQs."
     )
+    missing_n = counts.pop("__missing__", 0)
     provenance = (
         f"Built from the <b>{base_total:,} verified Sanfoundry MCQs</b> already scraped in the JSO Cyber Forensic "
         f"corpus (5,410 source pages)"
@@ -325,6 +374,8 @@ def make_coverage_html(total: int, counts: Counter, papers: set[str] | None = No
         + f". <b>{total:,}</b> questions were searched and mapped to the Informatics Officer syllabus below; "
           "every card keeps its original Sanfoundry question, options, answer, explanation and source link. "
           "No questions were invented."
+        + (f" <b>{missing_n:,}</b> questions reference a figure/code block missing from the text-only scrape; they are marked <b>⚠ Missing context</b>, excluded from scoring, and link to the original Sanfoundry source."
+           if missing_n else "")
     )
     return f"""
   <section class="panel coverage-panel" aria-label="Coverage and provenance">
@@ -364,6 +415,180 @@ def make_js(jso_app_js: str, total: int, storage_key: str, progress_prefix: str)
     js = js.replace("sanfoundry-jso-progress-", progress_prefix)
     js = js.replace('[q.question, q.category, q.topic, q.sourceTitle, q.answerDisplay, q.explanation, ...(q.options || [])]',
                     '[q.question, q.category, q.topic, q.sourceTitle, q.sfCategory, q.answerDisplay, q.explanation, q.sourceUrl, ...(q.options || [])]')
+
+    # Missing figure/code context handling (text-only scrape; source link preserved).
+    js = js.replace(
+        """function isWrong(q) {
+  if (!isRevealed(q)) return false;
+  const c = correctIndex(q), s = selectedIndex(q);
+  return c >= 0 && s >= 0 && s !== c;
+}""",
+        """function isWrong(q) {
+  if (!isRevealed(q)) return false;
+  const c = correctIndex(q), s = selectedIndex(q);
+  return c >= 0 && s >= 0 && s !== c;
+}
+function isMissing(q) { return !!q.missing; }""",
+        1,
+    )
+    js = js.replace(
+        """function computeStats(list) {
+  let total = list.length, attempted = 0, correct = 0, wrong = 0, bookmarked = 0;
+  for (let i = 0; i < total; i++) {
+    const q = list[i];
+    if (isBookmarked(q)) bookmarked++;
+    if (isRevealed(q)) {
+      attempted++;
+      const c = correctIndex(q), s = selectedIndex(q);
+      if (c >= 0 && s >= 0) {
+        if (s === c) correct++;
+        else wrong++;
+      }
+    }
+  }
+  const unattempted = total - attempted;
+  const graded = correct + wrong;
+  const pct = total ? Math.round((attempted / total) * 100) : 0;
+  const acc = graded ? Math.round((correct / graded) * 100) : null;
+  return { total, attempted, unattempted, correct, wrong, graded, bookmarked, pct, acc };
+}""",
+        """function computeStats(list) {
+  let total = list.length, attempted = 0, correct = 0, wrong = 0, bookmarked = 0, missing = 0;
+  for (let i = 0; i < total; i++) {
+    const q = list[i];
+    if (isBookmarked(q)) bookmarked++;
+    if (isMissing(q)) { missing++; continue; }
+    if (isRevealed(q)) {
+      attempted++;
+      const c = correctIndex(q), s = selectedIndex(q);
+      if (c >= 0 && s >= 0) {
+        if (s === c) correct++;
+        else wrong++;
+      }
+    }
+  }
+  const answerable = total - missing;
+  const unattempted = answerable - attempted;
+  const graded = correct + wrong;
+  const pct = answerable ? Math.round((attempted / answerable) * 100) : 0;
+  const acc = graded ? Math.round((correct / graded) * 100) : null;
+  return { total, answerable, attempted, unattempted, correct, wrong, graded, bookmarked, missing, pct, acc };
+}""",
+        1,
+    )
+    js = js.replace(
+        """function filteredQuestions(ignoreSessionKeep = false) {
+  const scoped = scopedQuestions();
+  const st = state.status || 'all';
+  if (st === 'all') return scoped;
+  return scoped.filter(q => {
+    if (st === 'unattempted') return !isRevealed(q) || (!ignoreSessionKeep && sessionKeepIds.has(q.id));
+    if (st === 'attempted') return isRevealed(q);
+    if (st === 'wrong') return isWrong(q);
+    if (st === 'correct') return isCorrect(q);
+    if (st === 'bookmarked') return isBookmarked(q);
+    return true;
+  });
+}""",
+        """function filteredQuestions(ignoreSessionKeep = false) {
+  const scoped = scopedQuestions();
+  const st = state.status || 'all';
+  if (st === 'all') return scoped;
+  return scoped.filter(q => {
+    if (st === 'missing') return isMissing(q);
+    if (isMissing(q)) return false;
+    if (st === 'unattempted') return !isRevealed(q) || (!ignoreSessionKeep && sessionKeepIds.has(q.id));
+    if (st === 'attempted') return isRevealed(q);
+    if (st === 'wrong') return isWrong(q);
+    if (st === 'correct') return isCorrect(q);
+    if (st === 'bookmarked') return isBookmarked(q);
+    return true;
+  });
+}""",
+        1,
+    )
+    js = js.replace(
+        """function pickOption(id, index) {
+  const k = 'q' + id;
+  state.selected[k] = index;
+  state.revealed[k] = true;""",
+        """function pickOption(id, index) {
+  const _q = QUESTIONS_BY_ID.get(id);
+  if (_q && _q.missing) return;
+  const k = 'q' + id;
+  state.selected[k] = index;
+  state.revealed[k] = true;""",
+        1,
+    )
+    js = js.replace(
+        """  const pills = [
+    { key: 'unattempted', label: 'Unattempted', count: scopedStats.unattempted, cls: '' },
+    { key: 'all', label: 'All', count: scopedStats.total, cls: '' },
+    { key: 'attempted', label: 'Attempted', count: scopedStats.attempted, cls: '' },
+    { key: 'wrong', label: 'Wrong', count: scopedStats.wrong, cls: 'wrong' },
+    { key: 'correct', label: 'Correct', count: scopedStats.correct, cls: 'correct' },
+    { key: 'bookmarked', label: 'Bookmarked', count: scopedStats.bookmarked, cls: 'bookmarked' }
+  ];""",
+        """  const pills = [
+    { key: 'unattempted', label: 'Unattempted', count: scopedStats.unattempted, cls: '' },
+    { key: 'all', label: 'All', count: scopedStats.total, cls: '' },
+    { key: 'attempted', label: 'Attempted', count: scopedStats.attempted, cls: '' },
+    { key: 'wrong', label: 'Wrong', count: scopedStats.wrong, cls: 'wrong' },
+    { key: 'correct', label: 'Correct', count: scopedStats.correct, cls: 'correct' },
+    { key: 'bookmarked', label: 'Bookmarked', count: scopedStats.bookmarked, cls: 'bookmarked' },
+    { key: 'missing', label: 'Missing context', count: scopedStats.missing || 0, cls: 'wrong' }
+  ];""",
+        1,
+    )
+    js = js.replace(
+        """  const options = q.options || [];
+  const optionsHtml = options.length
+    ? `<ol class="options">${options.map((opt, i) => `
+      <li><button type="button" class="${optionClasses(q, i)}" data-id="${q.id}" data-option="${i}">
+        <span class="letter">${letter(i)}</span><span>${escapeHtml(opt)}</span>
+      </button></li>`).join('')}</ol>`
+    : `<div class="no-options">No separate options detected; use “Reveal answer”.</div>`;""",
+        """  const options = q.options || [];
+  const missingNote = q.missing ? `<div class="no-options" style="background:var(--amber-bg);border:1px solid rgba(217,119,6,.25);color:#92400e">⚠ Figure/code missing in scraped text. Use the source link to view the original diagram or code snippet. This question is excluded from scoring.</div>` : '';
+  const optionsHtml = options.length
+    ? `${missingNote}<ol class="options">${options.map((opt, i) => `
+      <li><button type="button" class="${optionClasses(q, i)}" data-id="${q.id}" data-option="${i}" ${q.missing ? 'disabled' : ''}>
+        <span class="letter">${letter(i)}</span><span>${escapeHtml(opt)}</span>
+      </button></li>`).join('')}</ol>`
+    : `${missingNote}<div class="no-options">${q.missing ? 'Missing figure/code context — open source to answer this question.' : 'No separate options detected; use “Reveal answer”.'}</div>`;""",
+        1,
+    )
+    js = js.replace(
+        """  let statusChip = '';
+  let cardCls = 'question-card';
+  if (revealed) {
+    cardCls += ' revealed';
+    if (isCorrect(q)) { cardCls += ' is-correct'; statusChip = '<span class="status-chip ok">✓ Correct</span>'; }
+    else if (isWrong(q)) { cardCls += ' is-wrong'; statusChip = '<span class="status-chip bad">✗ Wrong</span>'; }
+    else { statusChip = '<span class="status-chip rev">Revealed</span>'; }
+  }""",
+        """  let statusChip = '';
+  let cardCls = 'question-card';
+  if (q.missing) { cardCls += ' revealed'; statusChip = '<span class="status-chip rev" style="background:var(--amber-bg);color:#92400e">⚠ Missing context</span>'; }
+  else if (revealed) {
+    cardCls += ' revealed';
+    if (isCorrect(q)) { cardCls += ' is-correct'; statusChip = '<span class="status-chip ok">✓ Correct</span>'; }
+    else if (isWrong(q)) { cardCls += ' is-wrong'; statusChip = '<span class="status-chip bad">✗ Wrong</span>'; }
+    else { statusChip = '<span class="status-chip rev">Revealed</span>'; }
+  }""",
+        1,
+    )
+    js = js.replace(
+        """    <div class="reveal-row">
+      <button type="button" class="btn primary reveal-btn" data-id="${q.id}">${revealed ? 'Hide answer' : 'Reveal answer'}</button>
+      ${selected >= 0 ? `<span class="progress-label">Picked <b>${letter(selected)}</b>${revealed && correct >= 0 ? (selected === correct ? ' · Correct' : ' · Incorrect') : ''}</span>` : ''}
+    </div>""",
+        """    <div class="reveal-row">
+      ${q.missing ? `<a class="btn primary" href="${escapeHtml(q.sourceUrl)}" target="_blank" rel="noopener noreferrer">Open source ↗</a><span class="progress-label">Original Sanfoundry page has the figure/code.</span>` : `<button type="button" class="btn primary reveal-btn" data-id="${q.id}">${revealed ? 'Hide answer' : 'Reveal answer'}</button>`}
+      ${!q.missing && selected >= 0 ? `<span class="progress-label">Picked <b>${letter(selected)}</b>${revealed && correct >= 0 ? (selected === correct ? ' · Correct' : ' · Incorrect') : ''}</span>` : ''}
+    </div>""",
+        1,
+    )
     js = js.replace("All categories", "All units")
     js = js.replace("categories started", "units started")
     js = js.replace("Categories Overview", "Syllabus Units Overview")
@@ -470,6 +695,19 @@ def make_js(jso_app_js: str, total: int, storage_key: str, progress_prefix: str)
     js = js.replace(
         "<span>${escapeHtml(q.category)}</span>",
         "<span>${escapeHtml(q.category)}</span>\n          <span>${escapeHtml(q.sfCategory)}</span>",
+        1,
+    )
+    js = js.replace(
+        """  // Global header stats
+  const globalStats = computeStats(QUESTIONS);
+  $('globalDone').textContent = fmt(globalStats.attempted);
+  $('globalTotal').textContent = fmt(globalStats.total);
+  $('globalPct').textContent = globalStats.pct + '%';""",
+        """  // Global header stats
+  const globalStats = computeStats(QUESTIONS);
+  $('globalDone').textContent = fmt(globalStats.attempted);
+  $('globalTotal').textContent = fmt(globalStats.answerable ?? globalStats.total);
+  $('globalPct').textContent = globalStats.pct + '%';""",
         1,
     )
     return js
@@ -617,6 +855,7 @@ const QUESTIONS = RAW.q.map((r, i) => ({{
   options: r[1],
   correctIndex: r[2],
   explanation: r[3],
+  missing: r[9] === 1,
   category: STR[r[4]],
   topic: STR[r[5]],
   sourceUrl: STR[r[6]],
@@ -660,7 +899,8 @@ window.__appReady.then(() => {{ window.__appDone = true; }});
 """
     out_html.write_text(html, encoding="utf8")
     print(f"Wrote {out_html} ({out_html.stat().st_size:,} bytes)")
-    print(f"Mapped {total:,} of {len(raw['q']):,} verified Sanfoundry MCQs across {len(counts)} units")
+    real_units = sum(1 for k in counts if not k.startswith('__'))
+    print(f"Mapped {total:,} of {len(raw['q']):,} verified Sanfoundry MCQs across {real_units} units")
     for pid, _ in PAPERS:
         if papers is not None and pid not in papers:
             continue

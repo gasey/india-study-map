@@ -33,6 +33,10 @@ def select_fast_bank(raw: dict, per_unit: int = PER_UNIT) -> tuple[list[list], d
     S, Q = out_raw["s"], out_raw["q"]
     by_unit: dict[str, list[dict]] = defaultdict(list)
     for r in Q:
+        if len(r) > 9 and r[9]:
+            continue  # figure/code missing in scraped text; keep fast bank answerable
+        if base.is_missing_context(r[0], r[1]):
+            continue
         by_unit[S[r[4]]].append({
             "q": r[0], "o": r[1], "a": r[2], "e": r[3],
             "unit": S[r[4]], "src": S[r[6]], "title": S[r[7]],
@@ -417,7 +421,7 @@ function renderProgress() {
 
 function render() {
   document.getElementById('subtitle').textContent =
-    `${fmt(BANK.length)} high-yield verified MCQs from 20,009 technical questions · 12 units · timed sprint & attempt tracking`;
+    `${fmt(BANK.length)} high-yield verified MCQs from the verified technical bank · 12 units · timed sprint & attempt tracking`;
   const main = document.getElementById('main');
   main.innerHTML = tab === 'sprint' ? renderSprint() : tab === 'study' ? renderStudy() : renderProgress();
   if (sprint && !sprint.ended) {

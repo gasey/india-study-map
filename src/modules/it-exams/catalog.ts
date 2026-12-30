@@ -76,8 +76,8 @@ export const COMPILED_IT_EXAMS: CompiledExam[] = [
         label: 'JSO-oldpqyq — Real Cyber & General Forensic PYQs',
         shortLabel: 'JSO-oldpqyq',
         path: '/jso-oldpyq-mcq-test.html',
-        description: '2,695 real Scientific Officer / JSO Cyber & General Forensic PYQs across 25 exams & 19 subjects — unattempted/wrong/bookmark filters & timed exam',
-        meta: '2,695 PYQs · 25 exams',
+        description: '3,386 real Scientific Officer / JSO Cyber, General Forensic, UGC NET & Programmer PYQs across 32 exams & 19 subjects',
+        meta: '3,386 PYQs · 32 exams',
       },
       {
         id: 'maths',

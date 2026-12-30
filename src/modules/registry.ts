@@ -65,11 +65,11 @@ export const modules: AppModule[] = [
     id: 'jso-oldpqyq',
     title: 'JSO-oldpqyq',
     category: 'Study',
-    tagline: '2,695 real Cyber & General Forensic PYQs (25 exams · 19 subjects) — unattempted / wrong / bookmarked filters, timed exam, subject & exam progress',
+    tagline: '3,386 real Cyber & General Forensic PYQs (32 exams · 19 subjects, incl. UGC NET & Programmer) — unattempted / wrong / bookmarked filters & timed exam',
     glyph: '🕵️',
     kind: 'static',
     path: '/jso-oldpyq-mcq-test.html',
-    questionCount: 2695,
+    questionCount: 3386,
     added: '2026-12-30',
   },
   {

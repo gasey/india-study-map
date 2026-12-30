@@ -62,6 +62,17 @@ export const modules: AppModule[] = [
     questionCount: 56949,
   },
   {
+    id: 'jso-oldpqyq',
+    title: 'JSO-oldpqyq',
+    category: 'Study',
+    tagline: '1,085 real Cyber Forensic PYQs (11 exams · 12 subjects) — unattempted / wrong / bookmarked filters, timed exam, subject & exam progress',
+    glyph: '🕵️',
+    kind: 'static',
+    path: '/jso-oldpyq-mcq-test.html',
+    questionCount: 1085,
+    added: '2026-12-30',
+  },
+  {
     id: 'sanfoundry-io-technical',
     title: 'Sanfoundry MCQs — IO Technical',
     category: 'Study',

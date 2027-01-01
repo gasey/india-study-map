@@ -80,6 +80,14 @@ export const COMPILED_IT_EXAMS: CompiledExam[] = [
         meta: '3,386 PYQs · 32 exams',
       },
       {
+        id: 'jso-paper3-pyq',
+        label: 'JSO Paper III — Syllabus-Mapped PYQ Test Bank',
+        shortLabel: 'Paper III PYQs',
+        path: '/jso-paper3-pyq-mcq-test.html',
+        description: '505 live MPSC PYQs mapped to Paper III units (59 from 2016 JSO Paper II + 446 from Group A, Group B, Departmental & other exams) — Practice, Timed Exam, Review & Stats',
+        meta: '505 PYQs · 20 units',
+      },
+      {
         id: 'maths',
         label: 'JSO Maths Focus',
         shortLabel: 'Maths Focus',

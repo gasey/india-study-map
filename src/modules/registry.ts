@@ -73,6 +73,17 @@ export const modules: AppModule[] = [
     added: '2026-12-30',
   },
   {
+    id: 'jso-paper3-pyq',
+    title: 'JSO Paper III — PYQ Test Bank',
+    category: 'Study',
+    tagline: '505 syllabus-mapped Paper III MCQs (59 JSO 2016 + 446 Group A/B & other exam PYQs) — Practice, Timed Exam, Review, Stats',
+    glyph: '🧪',
+    kind: 'static',
+    path: '/jso-paper3-pyq-mcq-test.html',
+    questionCount: 505,
+    added: '2027-01-01',
+  },
+  {
     id: 'sanfoundry-io-technical',
     title: 'Sanfoundry MCQs — IO Technical',
     category: 'Study',

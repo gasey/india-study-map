@@ -1,38 +1,53 @@
-# 2027-01-01 — Separate JSO Paper III PYQ Test Bank module (505 live MCQs)
+# 2027-01-01 — Separate JSO Paper III PYQ Test Bank module (1,086 MCQs · 3 source tiers)
 
 **What shipped:** Added `public/jso-paper3-pyq-mcq-test.html` as a standalone,
-offline-capable test app with 505 live MCQs mapped to the 20 units of the JSO
-Paper III (Technical Subject Paper-I) syllabus — 59 directly from the 2016 JSO
-Chemistry/Forensic Paper II (Q1–Q65) plus 446 topic-verified matches screened
-from all 77,797 live MCQs in the Oracle `mpsc` bank (Group B 350, Group A 100,
-Departmental 113, Other Direct 57; questions may carry multiple exam-group
-tags). Registered it as its own **Study** module (`jso-paper3-pyq`) in
+offline-capable test app with **1,086 MCQs** mapped to the 20 units of the JSO
+Paper III (Technical Subject Paper-I) syllabus, in three explicitly separated
+source tiers:
+- **Tier 1 (59)** — live MCQs from the 2016 JSO Chemistry/Forensic Paper II (Q1–Q65).
+- **Tier 2 (446)** — topic-verified matches screened from **all 77,797 live MCQs**
+  in the Oracle `mpsc` bank across every MPSC exam type (Direct, Direct_NG,
+  Departmental, LDE), including Group A (100), Group B (350), Departmental (113)
+  and Other Direct (57) tags; 138 distinct exams in Tier 1+2.
+- **Tier 3 (581)** — Paper-III-relevant PYQs from **31 other agencies' exams**
+  already curated in `jso-oldpyq-mcq-test.html` (JKSSB ASO Forensic, UGC NET
+  Forensic Science, RPSC SSO, NFSU FACT, Meghalaya PSC, Maharashtra FSL),
+  selected with unit-specific precision patterns and deduplicated against
+  Tier 1+2. Adds 38 B2 fingerprint, 63 B7 photography, 62 B9 crime-scene,
+  76 B3 ballistics, 37 B1 chemistry and 19 B4 documents questions.
+
+Registered as its own **Study** module (`jso-paper3-pyq`) in
 `src/modules/registry.ts` and as a separate view under the JSO guide in
-`src/modules/it-exams/catalog.ts`, so it is reachable both from the Study
-module switcher and the compiled IT & Technical Exams hub without merging it
-with `jso-oldpqyq`. The app has Practice, Timed Exam (with optional −0.25
-negative marking), Review/Browse and Stats tabs, part/unit/exam-group/tier/status
-filters, bookmarks and localStorage progress.
+`src/modules/it-exams/catalog.ts`, reachable from both the Study switcher and
+the IT & Technical Exams hub. The app has Practice, Timed Exam (optional −0.25
+negative marking), Review/Browse and Stats tabs, filters for part/unit/exam
+group/tier/**answer-key provenance**/status, per-card exam name and key-source
+badges with third-party-key warnings, bookmarks and localStorage progress.
 
-**Why:** The user wanted the Paper III-relevant PYQs as a distinct module in the
-guide, separate from the existing Cyber/General Forensic PYQ bank, and
-broadened the search beyond science-tagged questions to cover Group A and Group
-B exams where these questions may also appear.
+**Why:** The user wanted the Paper III-relevant PYQs as a distinct module,
+separate from the existing Cyber/General Forensic PYQ bank, broadened the
+search beyond science-tagged questions to cover Group A and Group B exams, and
+then asked whether other exams were searched too — so the external agencies'
+papers were added as a clearly labelled separate tier rather than silently
+merged into the MPSC pool.
 
-**What's still open:** The bank has genuine syllabus gaps — B2 Forensic
-Fingerprinting has 0 on-syllabus PYQs (no dactyloscopy, AFIS, poroscopy,
-edgeoscopy or latent-print development); B9 Crime Scene Investigation is only
-the 2016 JSO paper; B4 Questioned Documents (4) and B7 Forensic Photography (6)
-are sparse; B1/B3/B10 hits are weighted toward legal sections rather than
-laboratory technique. Stored answers are `derived`/`inferred` for most older
-papers and should be cross-checked against standard textbooks. Exam-group
-labels are inferred from paper/exam/post names, not an official MPSC
-classification. Six relevant 2016 JSO questions (Q25, 29, 31, 38, 39, 58) are
-`held` in Oracle and therefore absent from the live bank.
+**What's still open:** Within Oracle MPSC (Tier 1+2), genuine syllabus gaps
+remain — B2 Forensic Fingerprinting has 0 PYQs (no dactyloscopy, AFIS,
+poroscopy, edgeoscopy or latent-print development), B9 Crime Scene is only the
+2016 JSO paper, B4 (4) and B7 (6) are sparse, and B1/B3/B10 hits are weighted
+toward legal sections rather than laboratory technique. Tier 3 fills much of
+that gap, but **337 of its 581 answers come from third-party keys** (JKPrep.com,
+ForensicField.blog) and 13 are AI-solved; only 231 are official/OCR keys. All
+answers — especially third-party and `derived`/`inferred` Oracle keys — should
+be cross-checked against standard textbooks. Exam-group labels are inferred
+from paper/exam/post names, not an official MPSC classification. Six relevant
+2016 JSO questions (Q25, 29, 31, 38, 39, 58) are `held` in Oracle and absent
+from the live bank.
 
 **Verification:** Embedded route and JSO catalog view checked in the in-app
-browser; Practice answer feedback, Timed Exam submission, Review table, Stats
-and console errors verified; typecheck/build and `git diff --check` passed.
+browser; Practice answer feedback, Tier 3 third-party-key warning, Timed Exam
+submission, tier/key filters, Review table, Stats and console errors verified;
+typecheck/build and `git diff --check` passed.
 
 ## 2026-12-02 — JSO final practice: 625 authored drills across Paper IV
 

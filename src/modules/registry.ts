@@ -76,11 +76,11 @@ export const modules: AppModule[] = [
     id: 'jso-paper3-pyq',
     title: 'JSO Paper III — PYQ Test Bank',
     category: 'Study',
-    tagline: '505 syllabus-mapped Paper III MCQs (59 JSO 2016 + 446 Group A/B & other exam PYQs) — Practice, Timed Exam, Review, Stats',
+    tagline: '1,086 Paper III MCQs in 3 source tiers: 59 JSO 2016 + 446 Group A/B MPSC PYQs + 581 other-agency PYQs (key provenance shown)',
     glyph: '🧪',
     kind: 'static',
     path: '/jso-paper3-pyq-mcq-test.html',
-    questionCount: 505,
+    questionCount: 1086,
     added: '2027-01-01',
   },
   {

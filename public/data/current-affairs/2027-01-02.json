@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "date": "2027-01-02",
+  "source": {
+    "title": "National & International — 2027-01-02",
+    "links": [
+      "https://www.thehindu.com/opinion/letters/letters-to-the-editor-january-2-2027/article71881266.ece",
+      "https://www.greaterkashmir.com/kashmir/20-rescued-from-snowbound-aru-valley-as-teams-brave-boulders-frozen-streams-12977407",
+      "https://statetimes.in/lieutenant-general-pratik-sharma-visits-avalanche-hit-gurez-in-kashmir/",
+      "https://www.deccanchronicle.com/southern-states/andhra-pradesh/ttd-plans-to-increase-generation-of-renewable-power-at-tirumala-2019292",
+      "https://www.financialexpress.com/business/infrastructure/govt-proposes-challan-linked-motor-insurance-premiums/4424050/",
+      "https://www.deccanchronicle.com/nation/anger-erupts-during-omar-abdullahs-bandipora-visit-2019291",
+      "https://www.greaterkashmir.com/kashmir/kupwara-strengthens-winter-preparedness-to-safeguard-lives-in-remote-avalanche-prone-villages-12977405",
+      "https://www.etvbharat.com/en/bharat/avalanche-warning-kargil-drass-residents-in-vulnerable-areas-advised-to-shift-to-safer-areas-enn27010107074",
+      "https://www.thehindu.com/news/cities/Hyderabad/land-transfer-to-exhibition-society-soon-say-ministers-at-numaish-inauguration/article71881157.ece",
+      "https://statetimes.in/mobile-network-breakdown-delayed-rescue-op-being-restored-jk-cm-on-gurez-avalanche/"
+    ],
+    "publishedAt": "2027-01-02T06:56:00.936Z"
+  },
+  "summary": "Severe winter weather and heavy snowfall have impacted Jammu and Kashmir and Ladakh, triggering major rescue operations and disaster management reviews. A 43-member joint team comprising the SDRF, Mountain Rescue Team, Special Operations Group, and police evacuated 20 stranded tourists from the snowbound Aru Valley in Pahalgam. Concurrently, fatal avalanches hit the Gurez sector, prompting a review of operations by Northern Army Commander Lieutenant General Pratik Sharma and Chief Minister Omar Abdullah, who addressed communication breakdowns that hindered initial relief efforts. In response to recurring avalanche risks, administrations in Kupwara, Kargil, and Drass have placed emergency plans on high alert, advising vulnerable residents to relocate to designated shelters and bolstering village-level disaster response mechanisms.\n\nOn the policy front, the central government has proposed linking motor vehicle insurance premiums to traffic challans. Under this risk-based pricing framework, violation-free drivers could receive reductions in insurance costs, while habitual traffic offenders would face higher premium rates.\n\nIn the realm of green energy and sustainability, the Tirumala Tirupati Devasthanams (TTD) announced plans to augment renewable energy production atop the Tirumala hills by expanding both solar and wind power generation infrastructure.",
+  "keyFacts": [
+    "A 43-member multi-agency team rescued 20 stranded people from Aru Valley, Pahalgam, Jammu and Kashmir.",
+    "Lieutenant General Pratik Sharma serves as the Northern Army Commander reviewing Gurez avalanche rescue operations.",
+    "A fatal avalanche struck the Gurez sector, including GG Sheikh village, leading to the recovery of 13 bodies.",
+    "Kupwara District Disaster Management Committee (DDMC) convened under Chairman Abhishek Sharma to formulate winter preparedness protocols for remote habitations.",
+    "District administrations in Kargil and Drass issued advisories urging residents in avalanche-prone zones to relocate to designated shelters.",
+    "The Central Government proposed linking motor vehicle insurance premiums directly to traffic violation challans.",
+    "Tirumala Tirupati Devasthanams (TTD) initiated plans to scale up wind and solar renewable energy generation at Tirumala."
+  ],
+  "topics": [
+    "Disaster Management",
+    "Internal Security",
+    "Governance and Public Policy",
+    "Renewable Energy",
+    "Economy and Insurance"
+  ],
+  "mcqs": [
+    {
+      "id": "2027-01-02-1",
+      "question": "Aru Valley, from where stranded tourists were recently rescued amid heavy snowfall, is located in which tourist destination of Jammu and Kashmir?",
+      "options": {
+        "a": "Gulmarg",
+        "b": "Pahalgam",
+        "c": "Sonamarg",
+        "d": "Patnitop"
+      },
+      "correctAnswer": "b",
+      "explanation": "A joint rescue team evacuated 20 stranded tourists from the snowbound Aru Valley situated in Pahalgam. The operation was carried out jointly by SDRF, Mountain Rescue Team, SOG, and local police.",
+      "difficulty": "easy",
+      "topic": "Disaster Management"
+    },
+    {
+      "id": "2027-01-02-2",
+      "question": "Who among the following serves as the Northern Army Commander who recently reviewed avalanche rescue operations in the Gurez sector?",
+      "options": {
+        "a": "Lieutenant General Upendra Dwivedi",
+        "b": "Lieutenant General Pratik Sharma",
+        "c": "Lieutenant General M. V. Suchindra Kumar",
+        "d": "Lieutenant General Manoj Pande"
+      },
+      "correctAnswer": "b",
+      "explanation": "Lieutenant General Pratik Sharma serves as the Northern Army Commander. He reviewed the ongoing avalanche relief and rescue efforts in the Gurez sector alongside civil authorities.",
+      "difficulty": "medium",
+      "topic": "Defence & Security"
+    },
+    {
+      "id": "2027-01-02-3",
+      "question": "Under a newly proposed reform by the Central Government, motor vehicle insurance premiums are set to be directly linked to which of the following?",
+      "options": {
+        "a": "Fuel consumption efficiency",
+        "b": "Vehicle carbon emission metrics",
+        "c": "Traffic violation challans",
+        "d": "Yearly mileage clocked"
+      },
+      "correctAnswer": "c",
+      "explanation": "The central government proposed linking motor vehicle insurance premiums directly to traffic challans under a risk-based framework. Habitual offenders will face higher premiums, while law-abiding drivers could receive discounts.",
+      "difficulty": "easy",
+      "topic": "Public Policy"
+    },
+    {
+      "id": "2027-01-02-4",
+      "question": "Which prominent shrine administration announced plans to augment its green energy output atop hills by scaling up solar and wind power generation?",
+      "options": {
+        "a": "Shri Mata Vaishno Devi Shrine Board",
+        "b": "Tirumala Tirupati Devasthanams (TTD)",
+        "c": "Shree Siddhivinayak Temple Trust",
+        "d": "Shri Saibaba Sansthan Trust"
+      },
+      "correctAnswer": "b",
+      "explanation": "Tirumala Tirupati Devasthanams (TTD) initiated plans to augment renewable energy production on Tirumala hills. The project aims to expand both solar and wind power generation infrastructure.",
+      "difficulty": "easy",
+      "topic": "Renewable Energy"
+    },
+    {
+      "id": "2027-01-02-5",
+      "question": "A fatal avalanche recently struck the GG Sheikh village leading to tragic loss of lives. In which sector is this village located?",
+      "options": {
+        "a": "Uri sector",
+        "b": "Karnah sector",
+        "c": "Gurez sector",
+        "d": "Tangdhar sector"
+      },
+      "correctAnswer": "c",
+      "explanation": "The fatal avalanche struck GG Sheikh village in the Gurez sector of Jammu and Kashmir, resulting in the recovery of 13 bodies. Northern Army Commander and CM Omar Abdullah reviewed the rescue efforts.",
+      "difficulty": "medium",
+      "topic": "Disaster Management"
+    },
+    {
+      "id": "2027-01-02-6",
+      "question": "Who chaired the Kupwara District Disaster Management Committee (DDMC) meeting convened to formulate winter preparedness protocols?",
+      "options": {
+        "a": "Abhishek Sharma",
+        "b": "Shahid Iqbal Choudhary",
+        "c": "Manoj Sinha",
+        "d": "Baseer-ul-Haq Choudhary"
+      },
+      "correctAnswer": "a",
+      "explanation": "Chairman Abhishek Sharma convened the Kupwara District Disaster Management Committee (DDMC) meeting. The committee formulated winter preparedness protocols specifically targeting remote and vulnerable habitations.",
+      "difficulty": "hard",
+      "topic": "State Governance"
+    },
+    {
+      "id": "2027-01-02-7",
+      "question": "A 43-member joint team evacuated stranded tourists from Aru Valley. Which of the following agencies was NOT a constituent of this joint operation?",
+      "options": {
+        "a": "State Disaster Response Force (SDRF)",
+        "b": "Mountain Rescue Team (MRT)",
+        "c": "Special Operations Group (SOG)",
+        "d": "National Security Guard (NSG)"
+      },
+      "correctAnswer": "d",
+      "explanation": "The rescue team comprised the SDRF, Mountain Rescue Team, Special Operations Group, and police. The National Security Guard (NSG) was not involved in this rescue mission.",
+      "difficulty": "medium",
+      "topic": "Disaster Management"
+    },
+    {
+      "id": "2027-01-02-8",
+      "question": "The district administrations of Kargil and Drass issued urgent advisories asking residents in vulnerable areas to relocate to shelters primarily due to the threat of which hazard?",
+      "options": {
+        "a": "Glacial lake outbursts",
+        "b": "Avalanches",
+        "c": "Earthquakes",
+        "d": "Flash floods"
+      },
+      "correctAnswer": "b",
+      "explanation": "Kargil and Drass administrations issued advisories asking residents in avalanche-prone zones to shift to designated shelters. Heavy snowfall in Ladakh had significantly escalated the risk of recurring avalanches.",
+      "difficulty": "easy",
+      "topic": "Disaster Management"
+    },
+    {
+      "id": "2027-01-02-9",
+      "question": "What is the foundational concept behind the Central Government's proposal to link motor insurance premiums to traffic challans?",
+      "options": {
+        "a": "Risk-based pricing framework",
+        "b": "Universal flat-rate pricing",
+        "c": "Subsidized third-party liability",
+        "d": "Polluter pays principle"
+      },
+      "correctAnswer": "a",
+      "explanation": "The proposal introduces a risk-based pricing framework for motor vehicle insurance. Drivers with violation-free records are rewarded with lower premiums, whereas high-risk habitual offenders pay more.",
+      "difficulty": "medium",
+      "topic": "Public Policy"
+    },
+    {
+      "id": "2027-01-02-10",
+      "question": "Which two forms of clean energy are being expanded by Tirumala Tirupati Devasthanams (TTD) atop the Tirumala hills?",
+      "options": {
+        "a": "Hydro and Biomass power",
+        "b": "Solar and Wind power",
+        "c": "Geothermal and Solar power",
+        "d": "Nuclear and Wind power"
+      },
+      "correctAnswer": "b",
+      "explanation": "TTD announced plans to augment renewable energy atop the Tirumala hills specifically by expanding solar and wind power generation infrastructure. This aligns with its broader green energy and sustainability goals.",
+      "difficulty": "easy",
+      "topic": "Renewable Energy"
+    },
+    {
+      "id": "2027-01-02-11",
+      "question": "What major operational challenge was specifically highlighted by Chief Minister Omar Abdullah as having hindered initial relief efforts after the Gurez avalanche?",
+      "options": {
+        "a": "Severe fuel shortages",
+        "b": "Critical communication breakdowns",
+        "c": "Shortage of trained rescue personnel",
+        "d": "Airspace restrictions by defence forces"
+      },
+      "correctAnswer": "b",
+      "explanation": "Chief Minister Omar Abdullah addressed communication breakdowns that severely hindered initial relief and rescue efforts. Effective coordination was restored following multi-agency reviews.",
+      "difficulty": "medium",
+      "topic": "Disaster Management"
+    },
+    {
+      "id": "2027-01-02-12",
+      "question": "Administrations in which pair of sub-divisions/districts in Ladakh placed emergency avalanche disaster plans on high alert?",
+      "options": {
+        "a": "Leh and Nubra",
+        "b": "Zanskar and Changthang",
+        "c": "Kargil and Drass",
+        "d": "Diskit and Nyoma"
+      },
+      "correctAnswer": "c",
+      "explanation": "The administrations of Kargil and Drass placed emergency response plans on high alert. Vulnerable residents were urged to move to designated shelters to avoid avalanche hazards.",
+      "difficulty": "easy",
+      "topic": "Geography & Current Affairs"
+    },
+    {
+      "id": "2027-01-02-13",
+      "question": "Consider the following statements regarding the winter disaster response measures in Jammu and Kashmir:\n1. The Kupwara DDMC formulated response plans for remote habitations.\n2. Village-level disaster response mechanisms were bolstered across vulnerable areas.\nWhich of the statements given above is/are correct?",
+      "options": {
+        "a": "1 only",
+        "b": "2 only",
+        "c": "Both 1 and 2",
+        "d": "Neither 1 nor 2"
+      },
+      "correctAnswer": "c",
+      "explanation": "Both statements are correct as per recent administrative actions. The Kupwara DDMC met under Abhishek Sharma, and local administrations reinforced village-level response mechanisms against severe winter hazards.",
+      "difficulty": "hard",
+      "topic": "Disaster Management"
+    },
+    {
+      "id": "2027-01-02-14",
+      "question": "Under the proposed motor insurance policy framework, what direct benefit will a driver with a clean, violation-free record receive?",
+      "options": {
+        "a": "Waiver of national highway toll charges",
+        "b": "Reduction in vehicle insurance premium costs",
+        "c": "Complete rebate on annual road tax",
+        "d": "Exemption from mandatory vehicle fitness checks"
+      },
+      "correctAnswer": "b",
+      "explanation": "Drivers who maintain a clean record free of traffic violation challans would be eligible for reductions in insurance premium costs. This creates an economic incentive for safe driving behavior.",
+      "difficulty": "easy",
+      "topic": "Public Policy"
+    },
+    {
+      "id": "2027-01-02-15",
+      "question": "How many stranded tourists were successfully evacuated from the snowbound Aru Valley during the joint rescue operation in Pahalgam?",
+      "options": {
+        "a": "13",
+        "b": "20",
+        "c": "43",
+        "d": "50"
+      },
+      "correctAnswer": "b",
+      "explanation": "A 43-member joint multi-agency rescue team successfully evacuated 20 stranded tourists from Aru Valley in Pahalgam. The team navigated heavy snow accumulation to ensure the tourists' safety.",
+      "difficulty": "hard",
+      "topic": "Disaster Management"
+    }
+  ]
+}
